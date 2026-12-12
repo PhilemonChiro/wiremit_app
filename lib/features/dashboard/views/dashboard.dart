@@ -30,6 +30,7 @@ class _HomeState extends State<Dashboard> {
            StatusChip('Neutral',status: WmStatus.neutral,),
            StatusChip('Success',status: WmStatus.success,),
            StatusChip('Warning',status: WmStatus.warning,),
+           AmountDisplay('20',hidden: true,)
           ],
         ),
       ),
