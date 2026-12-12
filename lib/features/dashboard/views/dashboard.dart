@@ -46,6 +46,29 @@ class _HomeState extends State<Dashboard> {
                 ],
               ),
             ),
+            Skeleton(
+              semanticLabel: 'Loading recent activity',
+              child: Padding(
+                padding: WmSpacing.screenInsets,
+                child: Row(
+                  children: const [
+                    SkeletonBox.circle(40),
+                    SizedBox(width: WmSpacing.md),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SkeletonBox(width: 120, height: 14),
+                          SizedBox(height: WmSpacing.xs),
+                          SkeletonBox(width: 80, height: 12),
+                        ],
+                      ),
+                    ),
+                    SkeletonBox(width: 72, height: 14),
+                  ],
+                ),
+              ),
+            ),
           ],
         ),
       ),

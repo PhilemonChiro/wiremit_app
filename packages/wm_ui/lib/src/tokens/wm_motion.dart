@@ -11,6 +11,9 @@ abstract final class WmMotion {
   /// [standard] normally, [Duration.zero] when reduce motion is on.
   static Duration of(BuildContext context) => reduceMotion(context) ? Duration.zero : standard;
 
+  /// Slow ambient loop for loading skeletons (not a transition).
+  static const Duration pulse = Duration(milliseconds: 1200);
+
   /// The same check for places above MediaQuery, such as
   /// MaterialApp.themeAnimationDuration in main.dart.
   static Duration get platformDefault {
