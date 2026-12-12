@@ -1,4 +1,3 @@
-// packages/wm_ui/lib/src/components/wm_pressable.dart
 import 'package:flutter/widgets.dart';
 
 import '../tokens/tokens.dart';

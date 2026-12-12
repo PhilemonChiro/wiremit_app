@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:wm_ui/wm_ui.dart';
 
@@ -69,6 +70,23 @@ class _HomeState extends State<Dashboard> {
                 ),
               ),
             ),
+            WmBanner(
+              icon: CupertinoIcons.person_crop_circle_badge_checkmark,
+              message: 'Verify your identity to unlock your card',
+              actionLabel: 'Start',
+              onTap: () {},
+            ),
+            const SizedBox(height: WmSpacing.xl),
+            SectionHeader('Your card', actionLabel: 'Manage', onAction: () {}),
+          CardTile(
+  title: 'Wiremit Visa',
+  lastFour: '4417',
+  status: const StatusChip('In Apple Wallet', status: WmStatus.success),
+  onTap: (){},
+),
+
+
+
           ],
         ),
       ),

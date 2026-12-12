@@ -1,4 +1,3 @@
-// packages/wm_ui/lib/src/components/wm_button.dart
 import 'package:flutter/cupertino.dart';
 
 import '../tokens/tokens.dart';
