@@ -24,8 +24,12 @@ class _HomeState extends State<Dashboard> {
           children: [
            WmButton('Press Me',onPressed: () {
              print('hello');
-           },loading: true,
-           )
+           },//loading: true,
+           ),
+           StatusChip('Error',status: WmStatus.error,),
+           StatusChip('Neutral',status: WmStatus.neutral,),
+           StatusChip('Success',status: WmStatus.success,),
+           StatusChip('Warning',status: WmStatus.warning,),
           ],
         ),
       ),

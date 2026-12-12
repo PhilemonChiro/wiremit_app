@@ -24,9 +24,9 @@ class WmButton extends StatelessWidget {
   }) : variant = WmButtonVariant.secondary;
 
   const WmButton.text(this.label, {super.key, required this.onPressed})
-      : variant = WmButtonVariant.text,
-        loading = false,
-        loadingLabel = null;
+    : variant = WmButtonVariant.text,
+      loading = false,
+      loadingLabel = null;
 
   final String label;
   final VoidCallback? onPressed;
@@ -50,19 +50,20 @@ class WmButton extends StatelessWidget {
       liveRegion: loading, // announces the loading label when it appears
       child: WmPressable(
         onTap: disabled || loading ? null : onPressed,
-        semanticLabel:
-            loading && loadingLabel == null ? '$label, loading' : null,
+        semanticLabel: loading && loadingLabel == null
+            ? '$label, loading'
+            : null,
         builder: (pressed) {
           final fg = disabled
               ? c.textSecondary
               : filled
-                  ? c.onPrimary
-                  : (pressed ? c.primaryPressed : c.primary);
+              ? c.onPrimary
+              : (pressed ? c.primaryPressed : c.primary);
           final bg = !filled
               ? null
               : disabled
-                  ? c.neutralBg
-                  : (pressed ? c.primaryPressed : c.primary);
+              ? c.neutralBg
+              : (pressed ? c.primaryPressed : c.primary);
           final textStyle = WmTypography.button.copyWith(color: fg);
 
           final idle = Text(
