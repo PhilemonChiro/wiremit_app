@@ -38,9 +38,11 @@ class StatusChip extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              DecoratedBox(
-                decoration: BoxDecoration(color: dot, shape: BoxShape.circle),
-                child: const SizedBox.square(dimension: WmSpacing.sm),
+              SizedBox( width: 6,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(color: dot, shape: BoxShape.circle),
+                  child: const SizedBox.square(dimension: WmSpacing.sm),
+                ),
               ),
               const SizedBox(width: WmSpacing.xs),
               Flexible(

@@ -26,7 +26,7 @@ class AmountDisplay extends StatelessWidget {
   final String? semanticLabel;
   final Color? color;
 
-  static const _mask = '******';
+  static const _mask = '••••••';
 
   @override
   Widget build(BuildContext context) {
