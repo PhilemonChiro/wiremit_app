@@ -1,0 +1,2 @@
+- Tokens live in packages/wm_ui/lib/src/tokens, one file per kind, exported via tokens.dart
+- Colours use a ThemeExtension (WmColors) because ColorScheme has no options for success/warning or chip backgrounds
