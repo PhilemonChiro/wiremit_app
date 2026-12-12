@@ -11,11 +11,13 @@ class WmPressable extends StatefulWidget {
     required this.onTap,
     required this.builder,
     this.semanticLabel,
+    this.pressedScale = 0.97, 
   });
 
   final VoidCallback? onTap;
   final Widget Function(bool pressed) builder;
   final String? semanticLabel;
+   final double pressedScale;
 
   @override
   State<WmPressable> createState() => _WmPressableState();
@@ -43,7 +45,7 @@ class _WmPressableState extends State<WmPressable> {
           onTapCancel: () => _set(false),
           onTap: widget.onTap,
           child: AnimatedScale(
-            scale: _pressed ? 0.97 : 1,
+            scale: _pressed ? widget.pressedScale : 1,
             duration: WmMotion.of(context),
             curve: WmMotion.curve,
             child: widget.builder(_pressed),
