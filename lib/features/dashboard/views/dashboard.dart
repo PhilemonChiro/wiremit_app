@@ -2,6 +2,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:wm_ui/wm_ui.dart';
 
+enum DocumentType { passport, nationalId, licence }
+
 class Dashboard extends StatefulWidget {
   const Dashboard({super.key});
 
@@ -10,6 +12,7 @@ class Dashboard extends StatefulWidget {
 }
 
 class _HomeState extends State<Dashboard> {
+  DocumentType selectedDocumentType = DocumentType.passport;
   @override
   Widget build(BuildContext context) {
     final c = context.wmColors;
@@ -26,10 +29,7 @@ class _HomeState extends State<Dashboard> {
               mainAxisAlignment: .center,
               spacing: 10,
               children: [
-                WmButton(
-                  'Transfer',
-                  onPressed: () {},
-                ),
+                WmButton('Transfer', onPressed: () {}),
                 StatusChip('Error', status: WmStatus.error),
                 StatusChip('Neutral', status: WmStatus.neutral),
                 StatusChip('Success', status: WmStatus.success),
@@ -119,12 +119,70 @@ class _HomeState extends State<Dashboard> {
                 ),
                 Image.asset(
                   'assets/brand/Wiremit-logo.png',
-                 // package: 'wm_ui',
+                  // package: 'wm_ui',
                   height: 80,
                   color:
                       c.cardFace, // tints the one-colour wordmark to onCardFace
                   semanticLabel: 'Wiremit',
                 ),
+                CodeInput(
+                  autofocus: false,
+                  controller: TextEditingController(),
+                  enabled: true,
+                  onCompleted: (code) => {},
+                ),
+                CodeInput(
+                  autofocus: false,
+                  controller: TextEditingController(),
+                  enabled: false,
+                  onCompleted: (code) => {},
+                ),
+                CodeInput(
+                  autofocus: false,
+                  controller: TextEditingController(),
+                  errorText: 'That code didn\'t match. 2 tries left.',
+                  enabled: true,
+                  onCompleted: (code) => {},
+                ),
+                StepIndicator(current: 1, total: 3, label: 'Identity document'),
+
+                PillSwitcher<DocumentType>(
+                  segments: const {
+                    DocumentType.passport: 'Passport',
+                    DocumentType.nationalId: 'National ID',
+                    DocumentType.licence: 'Licence',
+                  },
+                  selected: selectedDocumentType,
+                  onChanged: (DocumentType doctype) {
+                    setState(() {
+                      selectedDocumentType = doctype;
+                    });
+                  },
+                ),
+                // Document screen (simulator: no preview → placeholder)
+CameraFrame.document(
+  preview:  null,
+  aspectRatio:   selectedDocumentType == DocumentType.passport ? 125 / 88 : 85.6 / 53.98,
+  status:  CameraFrameStatus.success 
+)
+,
+CameraFrame.document(
+  preview:  null,
+  aspectRatio:   selectedDocumentType == DocumentType.passport ? 125 / 88 : 85.6 / 53.98,
+  status:CameraFrameStatus.idle,
+)
+,
+// Liveness screen
+CameraFrame.face(
+  preview: null,                 
+  progress: 0.6,   
+  status:  CameraFrameStatus.idle ,
+),
+CameraFrame.face(
+  preview: null,   
+  progress: 1,                    
+  status:  CameraFrameStatus.error,
+),
               ],
             ),
           ),
