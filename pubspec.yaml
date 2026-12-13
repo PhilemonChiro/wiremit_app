@@ -26,4 +26,4 @@ flutter:
   uses-material-design: true
   assets:
     - assets/brand/
-    - data/data.json
+    - lib/data/data.json

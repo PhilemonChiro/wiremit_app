@@ -56,7 +56,7 @@ class AmountDisplay extends StatelessWidget {
           key: ValueKey(hidden),
           fit: BoxFit.scaleDown,
           alignment: Alignment.centerLeft,
-          child: Text(hidden ? _mask : text, maxLines: 1, style: style),
+          child: Text(hidden ? _mask : text, maxLines: 1, style: style,),
         ),
       ),
     );

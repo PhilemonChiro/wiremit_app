@@ -1,6 +1,17 @@
-import 'identity_model.dart';
 
-enum WalletStatus {notAdded,  added}
+enum WalletStatus {
+  notAdded,
+  added;
+
+  static WalletStatus fromJson(String? value) {
+    return switch (value) {
+      'not_added' => WalletStatus.notAdded,
+      'added' => WalletStatus.added,
+      _ => WalletStatus.notAdded, // safe fallback
+    };
+  }
+}
+
 
 class CardInfo{
   const CardInfo(

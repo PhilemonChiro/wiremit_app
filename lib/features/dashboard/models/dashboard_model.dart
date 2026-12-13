@@ -1,18 +1,33 @@
 import 'package:wiremit_app/core/models/card_model.dart';
 import 'package:wiremit_app/core/models/identity_model.dart';
 
-enum ActivityType { transferSent, cardPayment, topUp, refund }
+enum ActivityType {
+  transferSent,
+  cardPayment,
+  topUp,
+  refund;
+
+  static ActivityType fromJson(String? value) {
+    return switch (value) {
+      'transfer_sent' => ActivityType.transferSent,
+      'card_payment' => ActivityType.cardPayment,
+      'topup' => ActivityType.topUp,
+      'refund' => ActivityType.refund,
+      _ => ActivityType.transferSent, // safe fallback
+    };
+  }
+}
 
 enum ActivityStatus { completed, pending, failed }
 
-class Activity{
+class Activity {
   const Activity(
     this.type,
     this.title,
     this.ammountMinor,
     this.currency,
     this.status,
-    this.createdAt
+    this.createdAt,
   );
 
   final ActivityType type;
@@ -23,34 +38,47 @@ class Activity{
 }
 
 class Dashboard {
-  const Dashboard(this.customerName, this.balanceMinor, this.currency,
-      this.card, this.identityStatus, this.activity);
+  const Dashboard(
+    this.firstName,
+    this.lastName,
+    this.balanceMinor,
+    this.currency,
+    this.card,
+    this.identityStatus,
+    this.activity,
+  );
 
-  final String customerName, currency;
+  final String firstName, lastName, currency;
   final int balanceMinor;
   final CardInfo card;
   final IdentityStatus identityStatus;
   final List<Activity> activity;
 }
 
-extension type DashboardDto(Map<String, dynamic> json){
-  Dashboard toModel(){
+extension type DashboardDto(Map<String, dynamic> json) {
+  Dashboard toModel() {
     final card = json['card'];
     return Dashboard(
-      json['customer']['firstName']+json['customer']['lastName'],
-       json['balance']['amountMinor'],
+      json['customer']['firstName'],
+      json['customer']['lastName'],
+      json['balance']['amountMinor'],
       json['balance']['currency'],
       CardInfo(
-        card['name'],card['network'], card['holderName'], card['lastFour'], card['expiry'],
-        card['pan'], card['cvv'],
-        WalletStatus.values.byName(card['walletStatus']),
+        card['name'],
+        card['network'],
+        card['holderName'],
+        card['lastFour'],
+        card['expiry'],
+        card['pan'],
+        card['cvv'],
+        WalletStatus.fromJson(card['walletStatus']),
         card['eligibleForWallet'],
       ),
-      IdentityStatus.values.byName(json['identityStatus']),
+      IdentityStatus.fromJson(json['identityStatus']),
       [
         for (final a in json['activity'])
           Activity(
-            ActivityType.values.byName(a['type']),
+            ActivityType.fromJson(a['type']),
             a['title'],
             a['amountMinor'],
             a['currency'],

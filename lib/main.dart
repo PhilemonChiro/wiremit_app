@@ -58,9 +58,11 @@ class NavigationContainer extends ConsumerWidget {
         onDestinationSelected: (index) {
           ref.read(navIndexProvider.notifier).setIndex(index);
         },
+        animationDuration: Duration.zero,
+        indicatorShape: CircleBorder(),
         destinations: [
           NavigationDestination(
-            icon: Icon(CupertinoIcons.rectangle_3_offgrid),
+            icon: Icon(CupertinoIcons.square_grid_2x2),
             label: 'Home',
           ),
           NavigationDestination(
