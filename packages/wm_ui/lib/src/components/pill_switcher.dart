@@ -22,7 +22,7 @@ class PillSwitcher<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.wmColors;
+    final colors = context.wmColors;
     final duration = WmMotion.of(context);
     final keys = segments.keys.toList();
     final n = keys.length;
@@ -31,7 +31,7 @@ class PillSwitcher<T> extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(WmSpacing.xs),
       decoration: BoxDecoration(
-        color: c.neutralBg,
+        color: colors.neutralBg,
         borderRadius: WmRadius.pillAll,
       ),
       child: Stack(
@@ -47,7 +47,7 @@ class PillSwitcher<T> extends StatelessWidget {
                 heightFactor: 1,
                 child: DecoratedBox(
                   decoration: BoxDecoration(
-                    color: c.textPrimary,
+                    color: colors.textPrimary,
                     borderRadius: WmRadius.pillAll,
                   ),
                 ),
@@ -86,7 +86,7 @@ class _Segment extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.wmColors;
+    final colors = context.wmColors;
     return Semantics(
       button: true,
       selected: selected,
@@ -107,7 +107,7 @@ class _Segment extends StatelessWidget {
                 curve: WmMotion.curve,
                 textAlign: TextAlign.center,
                 style: WmTypography.caption.copyWith(
-                  color: selected ? c.surface : c.textSecondary,
+                  color: selected ? colors.surface : colors.textSecondary,
                   fontWeight: FontWeight.w500,
                 ),
                 child: Text(label),

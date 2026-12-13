@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/widgets.dart';
 
 import '../tokens/tokens.dart';
@@ -8,21 +9,22 @@ import '../tokens/tokens.dart';
 enum WmStatus { success, warning, error, neutral }
 
 class StatusChip extends StatelessWidget {
-  const StatusChip(this.label, {super.key, required this.status});
+  const StatusChip(this.label, {super.key, required this.status,this.icon});
 
   final String label;
   final WmStatus status;
+  final IconData? icon;
 
   @override
   Widget build(BuildContext context) {
-    final c = context.wmColors;
+    final colors = context.wmColors;
 
     // (background, dot, text)
     final (bg, dot, fg) = switch (status) {
-      WmStatus.success => (c.successBg, c.success, c.success),
-      WmStatus.warning => (c.warningBg, c.warning, c.textPrimary),
-      WmStatus.error => (c.errorBg, c.error, c.error),
-      WmStatus.neutral => (c.neutralBg, c.textSecondary, c.textSecondary),
+      WmStatus.success => (colors.successBg, colors.success, colors.textPrimary),
+      WmStatus.warning => (colors.warningBg, colors.warning, colors.textPrimary),
+      WmStatus.error => (colors.errorBg, colors.error, colors.textPrimary),
+      WmStatus.neutral => (colors.neutralBg, colors.textSecondary, colors.textPrimary),
     };
 
     return Semantics(
@@ -38,12 +40,13 @@ class StatusChip extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              SizedBox( width: 6,
-                child: DecoratedBox(
-                  decoration: BoxDecoration(color: dot, shape: BoxShape.circle),
-                  child: const SizedBox.square(dimension: WmSpacing.sm),
-                ),
-              ),
+           
+          if(icon != null) Icon(icon,size: 15,)
+          else
+             DecoratedBox(
+               decoration: BoxDecoration(color: dot, shape: BoxShape.circle),
+               child: const SizedBox.square(dimension: WmSpacing.sm),
+             ),
               const SizedBox(width: WmSpacing.xs),
               Flexible(
                 child: Text(

@@ -33,8 +33,8 @@ class PaymentCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.wmColors;
-    final cardFaceColour = c.onCardFace;
+    final colors = context.wmColors;
+    final cardFaceColour = colors.onCardFace;
     final duration = WmMotion.of(context);
     final number = _revealed ? fullNumber! : '••••  ••••  ••••  $lastFour';
 
@@ -54,7 +54,7 @@ class PaymentCard extends StatelessWidget {
           child: Container(
             clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
-              color: c.cardFace,
+              color: colors.cardFace,
               borderRadius: WmRadius.cardAll,
             ),
             child: LayoutBuilder(
@@ -69,7 +69,7 @@ class PaymentCard extends StatelessWidget {
                         child: Image.asset(
                           'assets/brand/Wiremit-logo.png',
                           height: w * 0.50,
-                          color: c.onCardFace.withValues(alpha: 0.08),
+                          color: colors.onCardFace.withValues(alpha: 0.08),
                         ),
                       ),
                     ),
@@ -159,13 +159,13 @@ class PaymentCard extends StatelessWidget {
                                 vertical: WmSpacing.sm,
                               ),
                               decoration: BoxDecoration(
-                                color: c.surface,
+                                color: colors.surface,
                                 borderRadius: WmRadius.pillAll,
                               ),
                               child: Text(
                                 'Frozen',
                                 style: WmTypography.caption.copyWith(
-                                  color: c.textPrimary,
+                                  color: colors.textPrimary,
                                   fontWeight: FontWeight.w500,
                                 ),
                               ),

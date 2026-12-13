@@ -13,13 +13,13 @@ class SectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.wmColors;
+    final colors = context.wmColors;
     return Row(
       children: [
         Expanded(
           child: Semantics(
             header: true,
-            child: Text(title, style: WmTypography.heading.copyWith(color: c.textPrimary)),
+            child: Text(title, style: WmTypography.heading.copyWith(color: colors.textPrimary)),
           ),
         ),
         if (actionLabel != null)
@@ -35,10 +35,10 @@ class SectionHeader extends StatelessWidget {
                 child: Text(
                   actionLabel!,
                   style: WmTypography.caption.copyWith(
-                    color: c.textPrimary,
+                    color: colors.textPrimary,
                     fontWeight: FontWeight.w500,
                     decoration: TextDecoration.underline,
-                    decorationColor: c.textPrimary,
+                    decorationColor: colors.textPrimary,
                   ),
                 ),
               ),

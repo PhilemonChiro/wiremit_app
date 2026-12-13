@@ -11,18 +11,18 @@ class Avatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.wmColors;
+    final colors = context.wmColors;
     return ExcludeSemantics(
       child: Container(
         width: size,
         height: size,
         alignment: Alignment.center,
-        decoration: BoxDecoration(color: c.neutralBg, shape: BoxShape.circle),
+        decoration: BoxDecoration(color: colors.neutralBg, shape: BoxShape.circle),
         child: Text(
           initials,
           textScaler: TextScaler.noScaling,
           style: WmTypography.caption.copyWith(
-            color: c.textSecondary,
+            color: colors.textSecondary,
             fontWeight: FontWeight.w500,
           ),
         ),

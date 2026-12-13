@@ -20,7 +20,7 @@ class StepIndicator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.wmColors;
+    final colors = context.wmColors;
     final duration = WmMotion.of(context);
     final caption = 'Step $current of $total: $label';
 
@@ -40,7 +40,7 @@ class StepIndicator extends StatelessWidget {
                     height: WmSpacing.xs,
                     clipBehavior: Clip.antiAlias,
                     decoration: BoxDecoration(
-                      color: c.divider,
+                      color: colors.divider,
                       borderRadius: WmRadius.pillAll,
                     ),
                     child: AnimatedFractionallySizedBox(
@@ -48,7 +48,7 @@ class StepIndicator extends StatelessWidget {
                       curve: WmMotion.curve,
                       alignment: Alignment.centerLeft,
                       widthFactor: i <= current ? 1 : 0,
-                      child: ColoredBox(color: c.primary),
+                      child: ColoredBox(color: colors.primary),
                     ),
                   ),
                 ),
@@ -58,7 +58,7 @@ class StepIndicator extends StatelessWidget {
           const SizedBox(height: WmSpacing.sm),
           Text(
             caption,
-            style: WmTypography.caption.copyWith(color: c.textSecondary),
+            style: WmTypography.caption.copyWith(color: colors.textSecondary),
           ),
         ],
       ),

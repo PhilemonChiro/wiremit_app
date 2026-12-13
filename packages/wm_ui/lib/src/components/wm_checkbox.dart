@@ -26,7 +26,7 @@ class WmCheckbox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.wmColors;
+    final colors = context.wmColors;
     final duration = WmMotion.of(context);
     final enabled = onChanged != null;
     final showError = errorText != null && !value;
@@ -56,12 +56,12 @@ class WmCheckbox extends StatelessWidget {
       width: WmSizes.icon,
       height: WmSizes.icon,
       decoration: BoxDecoration(
-        color: value ? (enabled ? c.primary : c.neutralBg) : c.surface,
+        color: value ? (enabled ? colors.primary : colors.neutralBg) : colors.surface,
         borderRadius: WmRadius.inputAll,
         border: value
             ? null
             : Border.all(
-                color: showError ? c.error : (enabled ? c.border : c.divider),
+                color: showError ? colors.error : (enabled ? colors.border : colors.divider),
                 width: 1.5,
               ),
       ),
@@ -76,7 +76,7 @@ class WmCheckbox extends StatelessWidget {
           child: Icon(
             CupertinoIcons.checkmark_alt,
             size: WmSizes.icon * 0.75,
-            color: enabled ? c.onPrimary : c.textSecondary,
+            color: enabled ? colors.onPrimary : colors.textSecondary,
           ),
         ),
       ),
@@ -86,7 +86,7 @@ class WmCheckbox extends StatelessWidget {
                 child: Text(
                   label,
                   style: WmTypography.body.copyWith(
-                    color: enabled ? c.textPrimary : c.textSecondary,
+                    color: enabled ? colors.textPrimary : colors.textSecondary,
                   ),
                 ),
               ),
@@ -108,10 +108,10 @@ class WmCheckbox extends StatelessWidget {
                   child: Text(
                     linkLabel!,
                     style: WmTypography.caption.copyWith(
-                      color: c.textPrimary,
+                      color: colors.textPrimary,
                       fontWeight: FontWeight.w500,
                       decoration: TextDecoration.underline,
-                      decorationColor: c.textPrimary,
+                      decorationColor: colors.textPrimary,
                     ),
                   ),
                 ),
@@ -125,7 +125,7 @@ class WmCheckbox extends StatelessWidget {
               liveRegion: true,
               child: Text(
                 errorText!,
-                style: WmTypography.caption.copyWith(color: c.error),
+                style: WmTypography.caption.copyWith(color: colors.error),
               ),
             ),
           ),

@@ -24,13 +24,13 @@ class CardTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.wmColors;
+    final colors = context.wmColors;
     return WmPressable(
       onTap: onTap,
       builder: (_) => Container(
         padding: const EdgeInsets.all(WmSpacing.md),
         decoration: BoxDecoration(
-          color: c.surface,
+          color: colors.surface,
           borderRadius: WmRadius.cardAll,
         ),
         child: Row(
@@ -45,7 +45,7 @@ class CardTile extends StatelessWidget {
                   Text(
                     title,
                     style: WmTypography.body.copyWith(
-                      color: c.textPrimary,
+                      color: colors.textPrimary,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -56,7 +56,7 @@ class CardTile extends StatelessWidget {
                     '•••• $lastFour',
                     semanticsLabel: 'ending $lastFour',
                     style: WmTypography.caption.copyWith(
-                      color: c.textSecondary,
+                      color: colors.textSecondary,
                       fontFeatures: const [FontFeature.tabularFigures()],
                     ),
                   ),
@@ -70,7 +70,7 @@ class CardTile extends StatelessWidget {
             ),
             if (onTap != null) ...[
               const SizedBox(width: WmSpacing.sm),
-              Icon(CupertinoIcons.chevron_forward, size: WmSizes.icon, color: c.border),
+              Icon(CupertinoIcons.chevron_forward, size: WmSizes.icon, color: colors.border),
             ],
           ],
         ),
@@ -86,7 +86,7 @@ class CardArt extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.wmColors;
+    final colors = context.wmColors;
     return AspectRatio(
       aspectRatio: 85.6 / 53.98,
       child: LayoutBuilder(
@@ -95,8 +95,8 @@ class CardArt extends StatelessWidget {
           return Container(
             clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
-              color: c.cardFace,
-              borderRadius: BorderRadius.circular(w * 0.037),
+              color: colors.cardFace,
+              borderRadius:  WmRadius.cardAll,
             ),
             child: Stack(
               children: [
@@ -107,7 +107,7 @@ class CardArt extends StatelessWidget {
                     child: Image.asset(
                       'assets/brand/Wiremit-logo.png',
                       height: w * 0.60,
-                      color: c.onCardFace.withValues(alpha: 0.08),
+                      color: colors.onCardFace.withValues(alpha: 0.08),
                     ),
                   ),
                 ),

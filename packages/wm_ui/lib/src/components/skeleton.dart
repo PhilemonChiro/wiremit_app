@@ -78,7 +78,7 @@ class SkeletonBox extends StatelessWidget {
       width: width,
       height: height,
       decoration: BoxDecoration(
-        color: context.wmColors.neutralBg,
+        color: context.wmColors.border,
         borderRadius: BorderRadius.circular(radius),
       ),
     );

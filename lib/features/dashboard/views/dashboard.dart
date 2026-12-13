@@ -16,7 +16,7 @@ class _HomeState extends State<Dashboard> {
   bool termsAccepted = false;
   @override
   Widget build(BuildContext context) {
-    final c = context.wmColors;
+    final colors = context.wmColors;
     return Scaffold(
       appBar: AppBar(
         // backgroundColor: Theme.of(context).colorScheme.inversePrimary,
@@ -35,6 +35,7 @@ class _HomeState extends State<Dashboard> {
                 StatusChip('Neutral', status: WmStatus.neutral),
                 StatusChip('Success', status: WmStatus.success),
                 StatusChip('Warning', status: WmStatus.warning),
+                StatusChip('Look straight', status: WmStatus.success, icon: CupertinoIcons.check_mark),
                 AmountDisplay('20', hidden: true),
                 ListRow(
                   leading: const Avatar('TM'),
@@ -123,7 +124,7 @@ class _HomeState extends State<Dashboard> {
                   // package: 'wm_ui',
                   height: 80,
                   color:
-                      c.cardFace, // tints the one-colour wordmark to onCardFace
+                      colors.cardFace, // tints the one-colour wordmark to onCardFace
                   semanticLabel: 'Wiremit',
                 ),
                 CodeInput(
@@ -190,13 +191,13 @@ class _HomeState extends State<Dashboard> {
                 WalletButton(onPressed: () {}),
                 Text(
                   'Adds this card to Apple Wallet on this iPhone',
-                  style: WmTypography.caption.copyWith(color: c.textSecondary),
+                  style: WmTypography.caption.copyWith(color: colors.textSecondary),
                 ),
                 const SizedBox(height: WmSpacing.sm),
                 WalletButton(onPressed: () {}, platform: WalletPlatform.google),
                 Text(
                   'Adds this card to Google Wallet on this phone',
-                  style: WmTypography.caption.copyWith(color: c.textSecondary),
+                  style: WmTypography.caption.copyWith(color: colors.textSecondary),
                 ),
                 WmCheckbox(
                   value: termsAccepted,

@@ -7,20 +7,20 @@ abstract final class WmTheme {
   static ThemeData light() => _build(WmColors.light, Brightness.light);
   static ThemeData dark() => _build(WmColors.dark, Brightness.dark);
 
-  static ThemeData _build(WmColors c, Brightness brightness) {
+  static ThemeData _build(WmColors colors, Brightness brightness) {
 
     final scheme = ColorScheme(
       brightness: brightness,
-      primary: c.primary,
-      onPrimary: c.onPrimary,
-      secondary: c.primary,
-      onSecondary: c.onPrimary,
-      error: c.error,
-      onError: c.onPrimary,
-      surface: c.surface,
-      onSurface: c.textPrimary,
-      onSurfaceVariant: c.textSecondary,
-      outline: c.border,
+      primary: colors.primary,
+      onPrimary: colors.onPrimary,
+      secondary: colors.primary,
+      onSecondary: colors.onPrimary,
+      error: colors.error,
+      onError: colors.onPrimary,
+      surface: colors.surface,
+      onSurface: colors.textPrimary,
+      onSurfaceVariant: colors.textSecondary,
+      outline: colors.border,
     );
 
     // Six styles mapped onto Material's TextTheme names, coloured once here.
@@ -33,39 +33,39 @@ abstract final class WmTheme {
       bodySmall: WmTypography.caption,
       labelLarge: WmTypography.button,
       labelSmall: WmTypography.caption,
-    ).apply(bodyColor: c.textPrimary, displayColor: c.textPrimary);
+    ).apply(bodyColor: colors.textPrimary, displayColor: colors.textPrimary);
 
     return ThemeData(
       useMaterial3: true,
       brightness: brightness,
       colorScheme: scheme,
       textTheme: textTheme,
-      scaffoldBackgroundColor: c.background,
-      extensions: [c],
+      scaffoldBackgroundColor: colors.background,
+      extensions: [colors],
       materialTapTargetSize: MaterialTapTargetSize.padded, // 48 x 48 minimum
-      dividerTheme: DividerThemeData(color: c.border, thickness: 1, space: 1),
+      dividerTheme: DividerThemeData(color: colors.border, thickness: 1, space: 1),
       appBarTheme: AppBarTheme(
-        backgroundColor: c.background,
-        foregroundColor: c.textPrimary,
+        backgroundColor: colors.background,
+        foregroundColor: colors.textPrimary,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
-        titleTextStyle: WmTypography.heading.copyWith(color: c.textPrimary),
+        titleTextStyle: WmTypography.heading.copyWith(color: colors.textPrimary),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: c.surface,
+        fillColor: colors.surface,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: WmSpacing.lg,
           vertical: WmSpacing.md,
         ),
-        hintStyle: WmTypography.body.copyWith(color: c.textSecondary),
-        errorStyle: WmTypography.caption.copyWith(color: c.error),
-        border: _outline(c.border),
-        enabledBorder: _outline(c.border),
-        focusedBorder: _outline(c.primary, width: 2),
-        errorBorder: _outline(c.error),
-        focusedErrorBorder: _outline(c.error, width: 2),
+        hintStyle: WmTypography.body.copyWith(color: colors.textSecondary),
+        errorStyle: WmTypography.caption.copyWith(color: colors.error),
+        border: _outline(colors.border),
+        enabledBorder: _outline(colors.border),
+        focusedBorder: _outline(colors.primary, width: 2),
+        errorBorder: _outline(colors.error),
+        focusedErrorBorder: _outline(colors.error, width: 2),
       ),
     );
   }

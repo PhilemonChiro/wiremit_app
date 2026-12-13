@@ -58,7 +58,7 @@ class _CodeInputState extends State<CodeInput> {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.wmColors;
+    final colors = context.wmColors;
     final code = _controller.text;
     final hasError = widget.errorText != null;
     final active = code.length.clamp(0, widget.length - 1);
@@ -121,7 +121,7 @@ class _CodeInputState extends State<CodeInput> {
             liveRegion: true,
             child: Text(
               widget.errorText!,
-              style: WmTypography.caption.copyWith(color: c.error),
+              style: WmTypography.caption.copyWith(color: colors.error),
             ),
           ),
         ],
@@ -145,14 +145,14 @@ class _Box extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.wmColors;
+    final colors = context.wmColors;
     final (borderColor, width) = !enabled
-        ? (c.divider, 1.0)
+        ? (colors.divider, 1.0)
         : error
-            ? (c.error, 1.5)
+            ? (colors.error, 1.5)
             : active
-                ? (c.primary, 2.0)
-                : (c.border, 1.0);
+                ? (colors.primary, 2.0)
+                : (colors.border, 1.0);
 
     return AnimatedContainer(
       duration: WmMotion.of(context),
@@ -160,14 +160,14 @@ class _Box extends StatelessWidget {
       constraints: const BoxConstraints(minHeight: 56),
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: c.surface,
+        color: colors.surface,
         borderRadius: WmRadius.inputAll,
         border: Border.all(color: borderColor, width: width),
       ),
       child: Text(
         digit,
         style: WmTypography.title.copyWith(
-          color: enabled ? c.textPrimary : c.textSecondary,
+          color: enabled ? colors.textPrimary : colors.textSecondary,
           fontFeatures: const [FontFeature.tabularFigures()],
         ),
       ),

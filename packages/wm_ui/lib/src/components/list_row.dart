@@ -22,11 +22,11 @@ class ListRow extends StatelessWidget {
   final VoidCallback? onTap;
 
   Widget _body(BuildContext context, {bool pressed = false}) {
-    final c = context.wmColors;
+    final colors = context.wmColors;
     return AnimatedContainer(
       duration: WmMotion.of(context),
       curve: WmMotion.curve,
-      color: pressed ? c.neutralBg : c.neutralBg.withValues(alpha: 0),
+      color: pressed ? colors.neutralBg : colors.neutralBg.withValues(alpha: 0),
       constraints: const BoxConstraints(minHeight: WmSizes.touchTarget),
       padding: const EdgeInsets.symmetric(
         horizontal: WmSpacing.screen,
@@ -43,11 +43,11 @@ class ListRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(title, style: WmTypography.body.copyWith(color: c.textPrimary)),
+                Text(title, style: WmTypography.body.copyWith(color: colors.textPrimary)),
                 if (subtitle != null)
                   Text(
                     subtitle!,
-                    style: WmTypography.caption.copyWith(color: c.textSecondary),
+                    style: WmTypography.caption.copyWith(color: colors.textSecondary),
                   ),
               ],
             ),

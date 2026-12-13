@@ -19,26 +19,26 @@ class WmBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.wmColors;
+    final colors = context.wmColors;
     final body = Container(
       padding: const EdgeInsets.all(WmSpacing.lg),
       decoration: BoxDecoration(
-        color: c.surface,
+        color: colors.surface,
         borderRadius: WmRadius.cardAll,
-        border: Border.all(color: c.divider),
+        border: Border.all(color: colors.divider),
       ),
       child: Row(
         children: [
-          Icon(icon, size: WmSizes.icon, color: c.textSecondary),
+          Icon(icon, size: WmSizes.icon, color: colors.textSecondary),
           const SizedBox(width: WmSpacing.md),
           Expanded(
-            child: Text(message, style: WmTypography.body.copyWith(color: c.textPrimary)),
+            child: Text(message, style: WmTypography.body.copyWith(color: colors.textPrimary)),
           ),
           if (actionLabel != null) ...[
             const SizedBox(width: WmSpacing.md),
             Text(
               actionLabel!,
-              style: WmTypography.button.copyWith(color: c.primary),
+              style: WmTypography.button.copyWith(color: colors.primary),
             ),
           ],
         ],

@@ -37,26 +37,26 @@ class CameraFrame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.wmColors;
+    final colors = context.wmColors;
     final duration = WmMotion.of(context);
 
     final content = preview ??
         ColoredBox(
-          color: c.neutralBg,
+          color: colors.neutralBg,
           child: Center(
             child: Text(
               placeholderLabel,
-              style: WmTypography.caption.copyWith(color: c.textSecondary),
+              style: WmTypography.caption.copyWith(color: colors.textSecondary),
             ),
           ),
         );
 
     // Over a live camera image, white reads best; over the placeholder, use text colour.
-    final idle = preview != null ? const Color(0xFFFFFFFF) : c.textPrimary;
+    final idle = preview != null ? const Color(0xFFFFFFFF) : colors.textPrimary;
     final accent = switch (status) {
-      CameraFrameStatus.idle => _face ? c.primary : idle,
-      CameraFrameStatus.success => c.success,
-      CameraFrameStatus.error => c.error,
+      CameraFrameStatus.idle => _face ? colors.primary : idle,
+      CameraFrameStatus.success => colors.success,
+      CameraFrameStatus.error => colors.error,
     };
 
     return AspectRatio(
@@ -83,7 +83,7 @@ class CameraFrame extends StatelessWidget {
               foregroundPainter: _RingPainter(
                 progress: value,
                 color: color!,
-                track: c.divider,
+                track: colors.divider,
               ),
               child: Padding(
                 padding: const EdgeInsets.all(WmSpacing.md),

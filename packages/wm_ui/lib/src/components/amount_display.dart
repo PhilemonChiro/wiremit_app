@@ -30,7 +30,7 @@ class AmountDisplay extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.wmColors;
+    final colors = context.wmColors;
     final duration = WmMotion.of(context);
 
     final base = size == AmountSize.large
@@ -39,7 +39,7 @@ class AmountDisplay extends StatelessWidget {
             fontWeight: FontWeight.w500,
             fontFeatures: const [FontFeature.tabularFigures()],
           );
-    final style = base.copyWith(color: color ?? c.textPrimary);
+    final style = base.copyWith(color: color ?? colors.textPrimary);
 
     return Semantics(
       label: hidden ? 'Amount hidden' : (semanticLabel ?? text),

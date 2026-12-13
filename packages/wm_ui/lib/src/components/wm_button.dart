@@ -39,7 +39,7 @@ class WmButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.wmColors;
+    final colors = context.wmColors;
     final duration = WmMotion.of(context);
     final disabled = onPressed == null;
     final isText = variant == WmButtonVariant.text;
@@ -54,15 +54,15 @@ class WmButton extends StatelessWidget {
             : null,
         builder: (pressed) {
           final fg = disabled
-              ? c.textSecondary
+              ? colors.textSecondary
               : filled
-              ? c.onPrimary
-              : (pressed ? c.primaryPressed : c.primary);
+              ? colors.onPrimary
+              : (pressed ? colors.primaryPressed : colors.primary);
           final bg = !filled
               ? null
               : disabled
-              ? c.neutralBg
-              : (pressed ? c.primaryPressed : c.primary);
+              ? colors.neutralBg
+              : (pressed ? colors.primaryPressed : colors.primary);
           final textStyle = WmTypography.button.copyWith(color: fg);
 
           final idle = Text(
@@ -99,7 +99,7 @@ class WmButton extends StatelessWidget {
               color: bg,
               borderRadius: WmRadius.pillAll,
               border: variant == WmButtonVariant.secondary
-                  ? Border.all(color: disabled ? c.border : fg, width: 1.5)
+                  ? Border.all(color: disabled ? colors.border : fg, width: 1.5)
                   : null,
             ),
             alignment: isText ? null : Alignment.center,
