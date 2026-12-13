@@ -1,11 +1,24 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wiremit_app/features/dashboard/views/dashboard.dart';
+import 'package:wiremit_app/features/gallery/views/gallery.dart';
 import 'package:wm_ui/wm_ui.dart';
 
 void main() {
   runApp(const ProviderScope(child: WiremitApp()));
 }
+
+// 1. State Notifier for the active navigation index
+class NavIndexNotifier extends Notifier<int> {
+  @override
+  int build() => 0;
+  void setIndex(int index) => state = index;
+}
+
+final navIndexProvider = NotifierProvider<NavIndexNotifier, int>(
+  NavIndexNotifier.new,
+);
 
 class WiremitApp extends StatelessWidget {
   const WiremitApp({super.key});
@@ -21,7 +34,49 @@ class WiremitApp extends StatelessWidget {
       themeMode: ThemeMode.system,
       themeAnimationDuration: WmMotion.platformDefault,
       themeAnimationCurve: WmMotion.curve,
-      home: const Dashboard(),
+      home: NavigationContainer(),
+    );
+  }
+}
+
+class NavigationContainer extends ConsumerWidget {
+  const new({super.key});
+
+  static const _pages = [Dashboard(), Placeholder(), Placeholder(), Gallery()];
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final currentIndex = ref.watch(navIndexProvider);
+    final colors = context.wmColors;
+    return Scaffold(
+      body: Padding(
+        padding: const EdgeInsets.all(20),
+        child: IndexedStack(index: currentIndex, children: _pages),
+      ),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: currentIndex,
+        onDestinationSelected: (index) {
+          ref.read(navIndexProvider.notifier).setIndex(index);
+        },
+        destinations: [
+          NavigationDestination(
+            icon: Icon(CupertinoIcons.rectangle_3_offgrid),
+            label: 'Home',
+          ),
+          NavigationDestination(
+            icon: Icon(CupertinoIcons.creditcard),
+            label: 'Cards',
+          ),
+          NavigationDestination(
+            icon: Icon(CupertinoIcons.graph_square),
+            label: 'Activity',
+          ),
+          NavigationDestination(
+            icon: Icon(CupertinoIcons.person),
+            label: 'Profile',
+          ),
+        ],
+      ),
     );
   }
 }
