@@ -1,0 +1,1 @@
+enum IdentityStatus { notStarted, inReview, verified }

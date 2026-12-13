@@ -11,7 +11,6 @@ class Dashboard extends StatefulWidget {
 
 class _HomeState extends State<Dashboard> {
   final greeting = 'Good morning';
-  final 
   @override
   Widget build(BuildContext context) {
     final colors = context.wmColors;

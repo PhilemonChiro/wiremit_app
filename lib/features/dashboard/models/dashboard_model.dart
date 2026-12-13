@@ -1,0 +1,63 @@
+import 'package:wiremit_app/core/models/card_model.dart';
+import 'package:wiremit_app/core/models/identity_model.dart';
+
+enum ActivityType { transferSent, cardPayment, topUp, refund }
+
+enum ActivityStatus { completed, pending, failed }
+
+class Activity{
+  const Activity(
+    this.type,
+    this.title,
+    this.ammountMinor,
+    this.currency,
+    this.status,
+    this.createdAt
+  );
+
+  final ActivityType type;
+  final String title, currency;
+  final int ammountMinor;
+  final ActivityStatus status;
+  final DateTime createdAt;
+}
+
+class Dashboard {
+  const Dashboard(this.customerName, this.balanceMinor, this.currency,
+      this.card, this.identityStatus, this.activity);
+
+  final String customerName, currency;
+  final int balanceMinor;
+  final CardInfo card;
+  final IdentityStatus identityStatus;
+  final List<Activity> activity;
+}
+
+extension type DashboardDto(Map<String, dynamic> json){
+  Dashboard toModel(){
+    final card = json['card'];
+    return Dashboard(
+      json['customer']['firstName']+json['customer']['lastName'],
+       json['balance']['amountMinor'],
+      json['balance']['currency'],
+      CardInfo(
+        card['name'],card['network'], card['holderName'], card['lastFour'], card['expiry'],
+        card['pan'], card['cvv'],
+        WalletStatus.values.byName(card['walletStatus']),
+        card['eligibleForWallet'],
+      ),
+      IdentityStatus.values.byName(json['identityStatus']),
+      [
+        for (final a in json['activity'])
+          Activity(
+            ActivityType.values.byName(a['type']),
+            a['title'],
+            a['amountMinor'],
+            a['currency'],
+            ActivityStatus.values.byName(a['status']),
+            DateTime.parse(a['createdAt']),
+          ),
+      ],
+    );
+  }
+}
