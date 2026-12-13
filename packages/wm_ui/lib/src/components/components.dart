@@ -13,3 +13,4 @@ export 'step_indicator.dart';
 export 'pill_switcher.dart';
 export 'camera_frame.dart';
 export 'wallet_button.dart';
+export 'wm_checkbox.dart';

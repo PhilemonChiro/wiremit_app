@@ -13,6 +13,7 @@ class Dashboard extends StatefulWidget {
 
 class _HomeState extends State<Dashboard> {
   DocumentType selectedDocumentType = DocumentType.passport;
+  bool termsAccepted = false;
   @override
   Widget build(BuildContext context) {
     final c = context.wmColors;
@@ -27,7 +28,7 @@ class _HomeState extends State<Dashboard> {
           child: SingleChildScrollView(
             child: Column(
               mainAxisAlignment: .center,
-              spacing: 10,
+              spacing: WmSpacing.lg,
               children: [
                 WmButton('Transfer', onPressed: () {}),
                 StatusChip('Error', status: WmStatus.error),
@@ -187,13 +188,39 @@ class _HomeState extends State<Dashboard> {
                 ),
 
                 WalletButton(onPressed: () {}),
-                Text('Adds this card to Apple Wallet on this iPhone',
+                Text(
+                  'Adds this card to Apple Wallet on this iPhone',
                   style: WmTypography.caption.copyWith(color: c.textSecondary),
                 ),
-                 const SizedBox(height: WmSpacing.sm),
+                const SizedBox(height: WmSpacing.sm),
                 WalletButton(onPressed: () {}, platform: WalletPlatform.google),
-                Text('Adds this card to Google Wallet on this phone',
+                Text(
+                  'Adds this card to Google Wallet on this phone',
                   style: WmTypography.caption.copyWith(color: c.textSecondary),
+                ),
+                WmCheckbox(
+                  value: termsAccepted,
+                  onChanged: (state) {
+                    setState(() {
+                      termsAccepted = state;
+                    });
+                  },
+                  label: 'I agree to the card terms for digital wallets',
+                  linkLabel: 'Read the card terms',
+                  onLinkTap: () {},
+                ),
+                
+                WmCheckbox(
+                  value: termsAccepted,
+                  onChanged: (state) {
+                    setState(() {
+                      termsAccepted = state;
+                    });
+                  },
+                  label: 'I agree to the card terms for digital wallets',
+                  linkLabel: 'Read the card terms',
+                  onLinkTap: () {},
+                  errorText: 'Agree to the terms to continue',
                 ),
               ],
             ),
