@@ -160,29 +160,41 @@ class _HomeState extends State<Dashboard> {
                   },
                 ),
                 // Document screen (simulator: no preview → placeholder)
-CameraFrame.document(
-  preview:  null,
-  aspectRatio:   selectedDocumentType == DocumentType.passport ? 125 / 88 : 85.6 / 53.98,
-  status:  CameraFrameStatus.success 
-)
-,
-CameraFrame.document(
-  preview:  null,
-  aspectRatio:   selectedDocumentType == DocumentType.passport ? 125 / 88 : 85.6 / 53.98,
-  status:CameraFrameStatus.idle,
-)
-,
-// Liveness screen
-CameraFrame.face(
-  preview: null,                 
-  progress: 0.6,   
-  status:  CameraFrameStatus.idle ,
-),
-CameraFrame.face(
-  preview: null,   
-  progress: 1,                    
-  status:  CameraFrameStatus.error,
-),
+                CameraFrame.document(
+                  preview: null,
+                  aspectRatio: selectedDocumentType == DocumentType.passport
+                      ? 125 / 88
+                      : 85.6 / 53.98,
+                  status: CameraFrameStatus.success,
+                ),
+                CameraFrame.document(
+                  preview: null,
+                  aspectRatio: selectedDocumentType == DocumentType.passport
+                      ? 125 / 88
+                      : 85.6 / 53.98,
+                  status: CameraFrameStatus.idle,
+                ),
+                // Liveness screen
+                CameraFrame.face(
+                  preview: null,
+                  progress: 0.6,
+                  status: CameraFrameStatus.idle,
+                ),
+                CameraFrame.face(
+                  preview: null,
+                  progress: 1,
+                  status: CameraFrameStatus.error,
+                ),
+
+                WalletButton(onPressed: () {}),
+                Text('Adds this card to Apple Wallet on this iPhone',
+                  style: WmTypography.caption.copyWith(color: c.textSecondary),
+                ),
+                 const SizedBox(height: WmSpacing.sm),
+                WalletButton(onPressed: () {}, platform: WalletPlatform.google),
+                Text('Adds this card to Google Wallet on this phone',
+                  style: WmTypography.caption.copyWith(color: c.textSecondary),
+                ),
               ],
             ),
           ),
