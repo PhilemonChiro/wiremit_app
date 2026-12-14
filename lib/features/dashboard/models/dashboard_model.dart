@@ -41,6 +41,7 @@ class Dashboard {
   const Dashboard(
     this.firstName,
     this.lastName,
+    this.mobileNumber,
     this.balanceMinor,
     this.currency,
     this.card,
@@ -48,7 +49,7 @@ class Dashboard {
     this.activity,
   );
 
-  final String firstName, lastName, currency;
+  final String firstName, lastName,mobileNumber, currency;
   final int balanceMinor;
   final CardInfo card;
   final IdentityStatus identityStatus;
@@ -61,13 +62,13 @@ extension type DashboardDto(Map<String, dynamic> json) {
     return Dashboard(
       json['customer']['firstName'],
       json['customer']['lastName'],
+      json['customer']['mobileNumber'],
       json['balance']['amountMinor'],
       json['balance']['currency'],
       CardInfo(
         card['name'],
         card['network'],
         card['holderName'],
-        card['lastFour'],
         card['expiry'],
         card['pan'],
         card['cvv'],

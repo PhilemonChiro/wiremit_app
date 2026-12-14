@@ -18,7 +18,6 @@ class CardInfo{
     this.name,
     this.network,
     this.holderName,
-    this.lastFour,
     this.expiry,
     this.pan,
     this.cvv,
@@ -29,11 +28,10 @@ class CardInfo{
     this.onlinePayments
   );
 
-  final String name, network, holderName, lastFour, expiry, pan, cvv;
+  final String name, network, holderName, expiry, pan, cvv;
   final WalletStatus walletStatus;
   final bool eligibleForWallet, frozen, contactlessPayments, onlinePayments;
 
-  @override
-  String toString() => 'CardInfo(•••• $lastFour)';
-
+  String shortLastFour() => '•••• ${pan.substring(pan.length-4, pan.length)}';
+  String longLastFour() => '•••• •••• •••• ${pan.substring(pan.length-4, pan.length)}';
 }

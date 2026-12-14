@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wiremit_app/core/views/error.dart';
 import 'package:wiremit_app/core/views/loading.dart';
 import 'package:wiremit_app/features/dashboard/controllers/dashboard_controller.dart';
+import 'package:wiremit_app/features/wallet/views/wallet.dart';
 import 'package:wiremit_app/main.dart';
 import 'package:wm_ui/wm_ui.dart';
 
@@ -28,71 +29,73 @@ class _CardDetailsState extends ConsumerState<CardDetails> {
         data: (data) {
           return Padding(
             padding: EdgeInsets.symmetric(horizontal: WmSpacing.screen),
-            child: SingleChildScrollView(
-              child: Column(
-                spacing: WmSpacing.lg,
-                children: [
-                  PaymentCard(
-                    lastFour: data.card.lastFour,
-                    holderName: data.card.holderName,
-                    expiry: data.card.expiry,
-                    frozen: appprovider.cardFrozen,
-                  ),
-                  Row(
-                    mainAxisAlignment: .spaceAround,
-                    children: [
-                      WmRoundedButton(
-                        'Freeze',
-                        icon: CupertinoIcons.slash_circle,
-                        onPressed: () {
-                          ref
-                              .read(appProvider.notifier)
-                              .setState(cardFrozen: !appprovider.cardFrozen);
-                        },
-                      ),
-                      WmRoundedButton(
-                        'Show details',
-                        icon: CupertinoIcons.square_list,
-                      ),
-                      WmRoundedButton(
-                        'Limits',
-                        icon: CupertinoIcons.arrow_up_arrow_down_square,
-                      ),
-                    ],
-                  ),
-                  if (appprovider.walletStatus == .notAdded)
-                    WalletButton(onPressed: () {}),
-                  Column(
-                    children: [
-                      ListRow(  leading: Text('CARD', style: WmTypography.heading.copyWith(
-                        fontWeight: .w700, color: colors.textSecondary
-                      ),),),
-                      ListRow(
-                        leading: Text('Status'),
-                        trailing: StatusChip(
-                            appprovider.cardFrozen ? 'Inactive' : 'Active',
-                           status: .neutral ,
-                           withIcon: false,
-                          ),
-                      ),
-                      ListRow(
-                        leading: Text('Contactless payments'),
-                        trailing: Switch(
-                          value: appprovider.contactlessPayments,
-                         onChanged: (state) => ref.read(appProvider.notifier).setState(contactlessPayments: state),
+            child: Column(
+              spacing: WmSpacing.lg,
+              children: [
+                PaymentCard(
+                  lastFour: data.card.longLastFour(),
+                  holderName: data.card.holderName,
+                  expiry: data.card.expiry,
+                  frozen: appprovider.cardFrozen,
+                ),
+                Row(
+                  mainAxisAlignment: .spaceAround,
+                  children: [
+                    WmRoundedButton(
+                      'Freeze',
+                      icon: CupertinoIcons.slash_circle,
+                      onPressed: () {
+                        ref
+                            .read(appProvider.notifier)
+                            .setState(cardFrozen: !appprovider.cardFrozen);
+                      },
+                    ),
+                    WmRoundedButton(
+                      'Show details',
+                      icon: CupertinoIcons.square_list,
+                    ),
+                    WmRoundedButton(
+                      'Limits',
+                      icon: CupertinoIcons.arrow_up_arrow_down_square,
+                    ),
+                  ],
+                ),
+                if (appprovider.walletStatus == .notAdded)
+                  WalletButton(onPressed: () {
+                    Navigator.push(context,   MaterialPageRoute<void>(
+                  builder: (BuildContext context) => const Wallet(),
+                ));
+                  }),
+                Column(
+                  children: [
+                    ListRow(  leading: Text('CARD', style: WmTypography.heading.copyWith(
+                      fontWeight: .w700, color: colors.textSecondary
+                    ),),),
+                    ListRow(
+                      leading: Text('Status'),
+                      trailing: StatusChip(
+                          appprovider.cardFrozen ? 'Inactive' : 'Active',
+                         status: .neutral ,
+                         withIcon: false,
                         ),
+                    ),
+                    ListRow(
+                      leading: Text('Contactless payments'),
+                      trailing: Switch(
+                        value: appprovider.contactlessPayments,
+                       onChanged: (state) => ref.read(appProvider.notifier).setState(contactlessPayments: state),
                       ),
-                       ListRow(
-                        leading: Text('Online payments'),
-                        trailing: Switch(
-                          value: appprovider.onlinePayments,
-                        onChanged: (state) => ref.read(appProvider.notifier).setState(onlinePayments: state),
-                        ),
+                    ),
+                     ListRow(
+                      leading: Text('Online payments'),
+                      trailing: Switch(
+                        value: appprovider.onlinePayments,
+                      onChanged: (state) => ref.read(appProvider.notifier).setState(onlinePayments: state),
                       ),
-                    ],
-                  ),
-                ],
-              ),
+                    ),
+                  ],
+                ),
+              ],
             ),
           );
         },

@@ -2,7 +2,8 @@
   "customer": {
     "id": "cus_001",
     "firstName": "Rudo",
-    "lastName": "Moyo"
+    "lastName": "Moyo",
+    "mobileNumber": "+263771234567"
   },
   "balance": {
     "amountMinor": 124050,
@@ -13,7 +14,6 @@
     "name": "Wiremit Visa",
     "network": "visa",
     "holderName": "RUDO MOYO",
-    "lastFour": "4417",
     "expiry": "08/29",
     "pan": "4000000000004417",
     "cvv": "312",

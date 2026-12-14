@@ -36,7 +36,7 @@ class PaymentCard extends StatelessWidget {
     final colors = context.wmColors;
     final cardFaceColour = colors.onCardFace;
     final duration = WmMotion.of(context);
-    final number = _revealed ? fullNumber! : '••••  ••••  ••••  $lastFour';
+    final number = _revealed ? fullNumber! : lastFour;
 
     final semantics = _revealed
         ? 'Wiremit $network card. Number $fullNumber. '

@@ -12,6 +12,7 @@ class WmButton extends StatelessWidget {
     required this.onPressed,
     this.loading = false,
     this.loadingLabel,
+    this.active = true,
   }) : variant = WmButtonVariant.primary;
 
   const WmButton.secondary(
@@ -20,9 +21,10 @@ class WmButton extends StatelessWidget {
     required this.onPressed,
     this.loading = false,
     this.loadingLabel,
+    this.active = true,
   }) : variant = WmButtonVariant.secondary;
 
-  const WmButton.text(this.label, {super.key, required this.onPressed})
+  const WmButton.text(this.label, {super.key,  this.active = true, required this.onPressed})
     : variant = WmButtonVariant.text,
       loading = false,
       loadingLabel = null;
@@ -30,6 +32,7 @@ class WmButton extends StatelessWidget {
   final String label;
   final VoidCallback? onPressed;
   final WmButtonVariant variant;
+  final bool active;
 
   /// Busy state: same colour and size, taps blocked, spinner + [loadingLabel].
   final bool loading;
@@ -48,12 +51,14 @@ class WmButton extends StatelessWidget {
     return Semantics(
       liveRegion: loading, // announces the loading label when it appears
       child: WmPressable(
-        onTap: disabled || loading ? null : onPressed,
+        onTap: disabled || loading || !active ? null : onPressed,
         semanticLabel: loading && loadingLabel == null
             ? '$label, loading'
             : null,
         builder: (pressed) {
           final fg = disabled
+              ? colors.textSecondary
+              : !active
               ? colors.textSecondary
               : filled
               ? colors.onPrimary
@@ -61,6 +66,8 @@ class WmButton extends StatelessWidget {
           final bg = !filled
               ? null
               : disabled
+              ? colors.neutralBg
+              : !active
               ? colors.neutralBg
               : (pressed ? colors.primaryPressed : colors.primary);
           final textStyle = WmTypography.button.copyWith(color: fg);

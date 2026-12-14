@@ -32,6 +32,7 @@ class _State extends ConsumerState<Dashboard> {
         error: (_, _) => null,
         loading: () => null,
         data: (data) {
+        
           return AppBar(
             // backgroundColor: Theme.of(context).colorScheme.inversePrimary,
             title: Column(
@@ -109,7 +110,7 @@ class _State extends ConsumerState<Dashboard> {
              
               CardTile(
                 title: data.card.name,
-                subTitle: '•••• ${data.card.lastFour}',
+                subTitle: data.card.shortLastFour(),
                 leading: BlankCard(),
                 trailing: appprovider.walletStatus == .notAdded ? StatusChip(
                   'Not in wallet',

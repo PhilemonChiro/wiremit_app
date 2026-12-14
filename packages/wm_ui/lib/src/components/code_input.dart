@@ -152,7 +152,9 @@ class _Box extends StatelessWidget {
             ? (colors.error, 1.5)
             : active
                 ? (colors.primary, 2.0)
-                : (colors.border, 1.0);
+                : digit != ''
+                    ? (colors.textPrimary, 2.5)
+                    : (colors.border, 1.0);
 
     return AnimatedContainer(
       duration: WmMotion.of(context),
