@@ -58,7 +58,7 @@ class WmColors extends ThemeExtension<WmColors> {
     primary: Color(0xFF0F7A4A),
     primaryPressed: Color(0xFF0A5F39),
     onPrimary: Color(0xFFFFFFFF),
-    background: Color(0xFFF2F2F5),
+    background: Color.fromARGB(255, 255, 255, 255),
     surface: Color(0xFFFFFFFF),
     textPrimary: Color(0xFF111113),
     textSecondary: Color(0xFF5E5E66),

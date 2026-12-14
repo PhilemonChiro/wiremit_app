@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 
 import '../tokens/tokens.dart';
@@ -21,11 +22,12 @@ class WmBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.wmColors;
     final body = Container(
-      padding: const EdgeInsets.all(WmSpacing.lg),
+      padding: const EdgeInsets.all(WmSpacing.md),
       decoration: BoxDecoration(
-        color: colors.surface,
+        color: colors.background,
         borderRadius: WmRadius.cardAll,
-        border: Border.all(color: colors.divider),
+        border: DashedBorder(color: colors.divider)
+        //Border.all(color: colors.divider, style: BorderStyle()),
       ),
       child: Row(
         children: [
@@ -47,5 +49,35 @@ class WmBanner extends StatelessWidget {
 
     if (onTap == null) return MergeSemantics(child: body);
     return WmPressable(onTap: onTap, builder: (_) => body);
+  }
+}
+
+class DashedBorder extends Border {
+  final Color color;
+
+  const DashedBorder({this.color = Colors.black});
+
+  @override
+  void paint(
+    Canvas canvas,
+    Rect rect, {
+    TextDirection? textDirection,
+    BoxShape shape = BoxShape.rectangle,
+    BorderRadius? borderRadius,
+  }) {
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = 1.5
+      ..style = PaintingStyle.stroke;
+
+    final path = shape == BoxShape.circle
+        ? (Path()..addOval(rect))
+        : (Path()..addRRect((borderRadius ?? BorderRadius.zero).toRRect(rect)));
+
+    for (final metric in path.computeMetrics()) {
+      for (double i = 0; i < metric.length; i += 13) {
+        canvas.drawPath(metric.extractPath(i, i + 8), paint);
+      }
+    }
   }
 }

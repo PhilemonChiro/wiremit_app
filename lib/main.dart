@@ -10,15 +10,17 @@ void main() {
 }
 
 // 1. State Notifier for the active navigation index
-class NavIndexNotifier extends Notifier<int> {
+class AppNotifier extends Notifier<int> {
   @override
   int build() => 0;
   void setIndex(int index) => state = index;
 }
 
-final navIndexProvider = NotifierProvider<NavIndexNotifier, int>(
-  NavIndexNotifier.new,
+final navIndexProvider = NotifierProvider<AppNotifier, int>(
+  AppNotifier.new,
 );
+
+
 
 class WiremitApp extends StatelessWidget {
   const WiremitApp({super.key});
@@ -50,35 +52,44 @@ class NavigationContainer extends ConsumerWidget {
     final colors = context.wmColors;
     return Scaffold(
       body: Padding(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.symmetric(horizontal: 20 ),
         child: IndexedStack(index: currentIndex, children: _pages),
       ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: currentIndex,
-        onDestinationSelected: (index) {
-          ref.read(navIndexProvider.notifier).setIndex(index);
-        },
-        animationDuration: Duration.zero,
-        indicatorShape: CircleBorder(),
-        destinations: [
-          NavigationDestination(
-            icon: Icon(CupertinoIcons.square_grid_2x2),
-            label: 'Home',
+      bottomNavigationBar: 
+         
+          Container(
+            decoration: BoxDecoration(
+              border: Border(top:BorderSide(color: colors.neutralBg))
+            ),
+            child: NavigationBar(
+              selectedIndex: currentIndex,
+              onDestinationSelected: (index) {
+                ref.read(navIndexProvider.notifier).setIndex(index);
+              },
+              animationDuration: Duration.zero,
+              indicatorShape: CircleBorder(),
+              destinations: [
+                NavigationDestination(
+                  icon: Icon(CupertinoIcons.square_grid_2x2),
+                  label: 'Home',
+                ),
+                NavigationDestination(
+                  icon: Icon(CupertinoIcons.creditcard),
+                  label: 'Cards',
+                ),
+                NavigationDestination(
+                  icon: Icon(CupertinoIcons.graph_square),
+                  label: 'Activity',
+                ),
+                NavigationDestination(
+                  icon: Icon(CupertinoIcons.person),
+                  label: 'Profile',
+                ),
+              ],
+            ),
           ),
-          NavigationDestination(
-            icon: Icon(CupertinoIcons.creditcard),
-            label: 'Cards',
-          ),
-          NavigationDestination(
-            icon: Icon(CupertinoIcons.graph_square),
-            label: 'Activity',
-          ),
-          NavigationDestination(
-            icon: Icon(CupertinoIcons.person),
-            label: 'Profile',
-          ),
-        ],
-      ),
+        
+      
     );
   }
 }

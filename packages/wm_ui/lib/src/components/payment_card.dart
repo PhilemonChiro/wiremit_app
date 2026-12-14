@@ -214,3 +214,44 @@ class _Field extends StatelessWidget {
     );
   }
 }
+
+class BlankCard extends StatelessWidget {
+  const BlankCard({super.key, this.child});
+
+  final Widget? child;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.wmColors;
+    return AspectRatio(
+      aspectRatio: 85.6 / 53.98,
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final w = box.maxWidth;
+          return Container(
+            clipBehavior: Clip.antiAlias,
+            decoration: BoxDecoration(
+              color: colors.cardFace,
+              borderRadius:  WmRadius.cardAll,
+            ),
+            child: Stack(
+              children: [
+                Positioned(
+                  right: -w * 0.12,
+                  top: -w * 0.08,
+                  child: ExcludeSemantics(
+                    child: Image.asset(
+                      'assets/brand/Wiremit-logo.png',
+                      height: w * 0.60,
+                      color: colors.onCardFace.withValues(alpha: 0.3),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+}

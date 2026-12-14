@@ -5,8 +5,8 @@ import 'package:flutter/services.dart';
 
 import 'dashboard_model.dart';
 
-class DashboardRepository {
-  DashboardRepository({AssetBundle? bundle , this.delay = const Duration(seconds: 2)}) : _bundle = bundle ?? rootBundle;
+class DataRepository {
+  DataRepository({AssetBundle? bundle , this.delay = const Duration(seconds: 2)}) : _bundle = bundle ?? rootBundle;
 
   final AssetBundle _bundle;
   final Duration delay;

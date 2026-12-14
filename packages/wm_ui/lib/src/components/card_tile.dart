@@ -1,4 +1,5 @@
 import 'dart:ui' show FontFeature;
+
 import 'package:flutter/cupertino.dart';
 import 'package:wm_ui/wm_ui.dart';
 
@@ -10,16 +11,16 @@ class CardTile extends StatelessWidget {
   const CardTile({
     super.key,
     required this.title,
-    required this.lastFour,
-    this.status,
+    required this.subTitle,
     this.onTap,
+    this.trailing,
+    this.leading,
   });
 
   final String title;
-  final String lastFour;
-
-  /// Usually a StatusChip, e.g. 'In Apple Wallet'.
-  final Widget? status;
+  final String subTitle;
+  final Widget? trailing;
+  final Widget? leading;
   final VoidCallback? onTap;
 
   @override
@@ -29,13 +30,14 @@ class CardTile extends StatelessWidget {
       onTap: onTap,
       builder: (_) => Container(
         padding: const EdgeInsets.all(WmSpacing.md),
+        height: 70,
         decoration: BoxDecoration(
-          color: colors.surface,
+          color: colors.neutralBg,
           borderRadius: WmRadius.cardAll,
         ),
         child: Row(
           children: [
-            const SizedBox(width: 64, child: CardArt()),
+          ?leading,
             const SizedBox(width: WmSpacing.lg),
             Expanded(
               child: Column(
@@ -49,72 +51,19 @@ class CardTile extends StatelessWidget {
                       fontWeight: FontWeight.w500,
                     ),
                   ),
-                 Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                   Text(
-                    '•••• $lastFour',
-                    semanticsLabel: 'ending $lastFour',
+                  Text(
+                    subTitle,
                     style: WmTypography.caption.copyWith(
                       color: colors.textSecondary,
                       fontFeatures: const [FontFeature.tabularFigures()],
                     ),
                   ),
-                  if (status != null) ...[
-                    const SizedBox(height: WmSpacing.sm),
-                    status!,
-                  ],
-                 ],)
                 ],
               ),
             ),
-            if (onTap != null) ...[
-              const SizedBox(width: WmSpacing.sm),
-              Icon(CupertinoIcons.chevron_forward, size: WmSizes.icon, color: colors.border),
-            ],
+            ?trailing,
           ],
         ),
-      ),
-    );
-  }
-}
-
-class CardArt extends StatelessWidget {
-  const CardArt({super.key, this.child});
-
-  final Widget? child;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.wmColors;
-    return AspectRatio(
-      aspectRatio: 85.6 / 53.98,
-      child: LayoutBuilder(
-        builder: (context, box) {
-          final w = box.maxWidth;
-          return Container(
-            clipBehavior: Clip.antiAlias,
-            decoration: BoxDecoration(
-              color: colors.cardFace,
-              borderRadius:  WmRadius.cardAll,
-            ),
-            child: Stack(
-              children: [
-                Positioned(
-                  right: -w * 0.12,
-                  top: -w * 0.08,
-                  child: ExcludeSemantics(
-                    child: Image.asset(
-                      'assets/brand/Wiremit-logo.png',
-                      height: w * 0.60,
-                      color: colors.onCardFace.withValues(alpha: 0.08),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          );
-        },
       ),
     );
   }

@@ -9,11 +9,13 @@ import '../tokens/tokens.dart';
 enum WmStatus { success, warning, error, neutral }
 
 class StatusChip extends StatelessWidget {
-  const StatusChip(this.label, {super.key, required this.status,this.icon});
+  const StatusChip(this.label, {super.key, required this.status,this.icon,this.withBorder = false,this.withIcon = true});
 
   final String label;
   final WmStatus status;
   final IconData? icon;
+  final bool withBorder;
+  final bool withIcon;
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +33,7 @@ class StatusChip extends StatelessWidget {
       label: 'Status: $label',
       excludeSemantics: true,
       child: DecoratedBox(
-        decoration: BoxDecoration(color: bg, borderRadius: WmRadius.pillAll),
+        decoration: BoxDecoration(color: bg, borderRadius: WmRadius.pillAll, border: withBorder ? Border.all(color: dot,width: 0.8) : null),
         child: Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: WmSpacing.md,
@@ -40,7 +42,7 @@ class StatusChip extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-           
+          if(withIcon)
           if(icon != null) Icon(icon,size: 15,)
           else
              DecoratedBox(

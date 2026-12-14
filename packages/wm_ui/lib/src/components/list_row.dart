@@ -28,10 +28,6 @@ class ListRow extends StatelessWidget {
       curve: WmMotion.curve,
       color: pressed ? colors.neutralBg : colors.neutralBg.withValues(alpha: 0),
       constraints: const BoxConstraints(minHeight: WmSizes.touchTarget),
-      padding: const EdgeInsets.symmetric(
-        horizontal: WmSpacing.screen,
-        vertical: WmSpacing.md,
-      ),
       child: Row(
         children: [
           if (leading != null) ...[

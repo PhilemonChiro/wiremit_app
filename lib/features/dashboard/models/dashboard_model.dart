@@ -89,3 +89,4 @@ extension type DashboardDto(Map<String, dynamic> json) {
     );
   }
 }
+

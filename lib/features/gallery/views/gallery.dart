@@ -84,13 +84,11 @@ class _GalleryState extends State<Gallery> {
                 actionLabel: 'Manage',
                 onAction: () {},
               ),
-              CardTile(
+             CardTile(
                 title: 'Wiremit Visa',
-                lastFour: '4417',
-                status: const StatusChip(
-                  'In Apple Wallet',
-                  status: WmStatus.success,
-                ),
+                subTitle: '•••• 4417',
+                leading: BlankCard(),
+                trailing: StatusChip('Not in wallet', status: WmStatus.neutral, withBorder: true,withIcon: false,),
                 onTap: () {},
               ),
       
