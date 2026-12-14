@@ -9,6 +9,7 @@ import 'package:wiremit_app/core/views/error.dart';
 import 'package:wiremit_app/core/views/loading.dart';
 import 'package:wiremit_app/features/card_details/views/card_details.dart';
 import 'package:wiremit_app/features/dashboard/controllers/dashboard_controller.dart';
+import 'package:wiremit_app/features/identity/views/identity.dart';
 import 'package:wiremit_app/main.dart';
 import 'package:wm_ui/wm_ui.dart';
 
@@ -99,13 +100,17 @@ class _State extends ConsumerState<Dashboard> {
                   message: 'Verify your identity to unlock your card',
                   actionLabel: 'Start',
                   onTap: () {
-                   
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute<void>(
+                        builder: (BuildContext context) => const Identity(),
+                      ),
+                    );
                   },
                 ),
               SectionHeader(
                 'Your card',
                 actionLabel: 'Manage',
-                onAction: () {},
               ),
              
               CardTile(

@@ -31,8 +31,9 @@ class PillSwitcher<T> extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(WmSpacing.xs),
       decoration: BoxDecoration(
-        color: colors.neutralBg,
+        color: colors.background,
         borderRadius: WmRadius.pillAll,
+        border: Border.all(color: colors.neutralBg,width: 1.8)
       ),
       child: Stack(
         children: [
