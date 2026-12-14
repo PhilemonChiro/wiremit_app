@@ -18,7 +18,10 @@
     "pan": "4000000000004417",
     "cvv": "312",
     "walletStatus": "not_added",
-    "eligibleForWallet": true
+    "eligibleForWallet": true,
+    "frozen": false,
+    "contactlessPayments": true,
+    "onlinePayments": true
   },
   "identity": {
     "status": "not_started"

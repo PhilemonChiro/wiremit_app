@@ -23,12 +23,15 @@ class CardInfo{
     this.pan,
     this.cvv,
     this.walletStatus,
-    this.eligibleForWallet
+    this.eligibleForWallet,
+    this.frozen,
+    this.contactlessPayments,
+    this.onlinePayments
   );
 
   final String name, network, holderName, lastFour, expiry, pan, cvv;
   final WalletStatus walletStatus;
-  final bool eligibleForWallet;
+  final bool eligibleForWallet, frozen, contactlessPayments, onlinePayments;
 
   @override
   String toString() => 'CardInfo(•••• $lastFour)';

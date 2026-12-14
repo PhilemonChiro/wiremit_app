@@ -19,26 +19,35 @@ class AppNotifier extends Notifier<AppModel> {
   AppModel build() {
       ref.listen(dataProvider, (previous, next) {
       final data = next.value;
-      print(data?.identityStatus);
       if (data == null || previous?.value != null) return;
       state = AppModel(
         data.card.walletStatus,
         data.identityStatus,
-        state.mainNavPageIndex,
+        state.mainNavPageIndex,  
+        data.card.frozen,
+        data.card.contactlessPayments,
+        data.card.onlinePayments,
       );
     });
-    return AppModel(WalletStatus.notAdded, IdentityStatus.notStarted, 0);
+    
+    return AppModel(WalletStatus.notAdded, IdentityStatus.notStarted, 0,false,true,true);
   }
 
   void setState({
     WalletStatus? walletStatus,
     IdentityStatus? identityStatus,
     int? mainNavPageIndex,
+    bool? cardFrozen,
+    bool? contactlessPayments,
+    bool? onlinePayments
   }) {
     state = AppModel(
       walletStatus ?? state.walletStatus,
       identityStatus ?? state.identityStatus,
       mainNavPageIndex ?? state.mainNavPageIndex,
+      cardFrozen ?? state.cardFrozen,
+      contactlessPayments ?? state.contactlessPayments,
+      onlinePayments ?? state.onlinePayments
     );
   }
 }

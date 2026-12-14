@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wiremit_app/core/views/error.dart';
 import 'package:wiremit_app/core/views/loading.dart';
 import 'package:wiremit_app/features/dashboard/controllers/dashboard_controller.dart';
+import 'package:wiremit_app/main.dart';
 import 'package:wm_ui/wm_ui.dart';
 
 class CardDetails extends ConsumerStatefulWidget {
@@ -17,6 +18,7 @@ class _CardDetailsState extends ConsumerState<CardDetails> {
   @override
   Widget build(BuildContext context) {
     final dataprovider = ref.watch(dataProvider);
+    final appprovider = ref.watch(appProvider);
     final colors = context.wmColors;
     return Scaffold(
       appBar: AppBar(title: Text('Your card', style: WmTypography.title)),
@@ -24,26 +26,75 @@ class _CardDetailsState extends ConsumerState<CardDetails> {
         error: (_, _) => ErrorView(),
         loading: () => LoadingView(),
         data: (data) {
-         return Padding(
-           padding: EdgeInsets.symmetric(horizontal: WmSpacing.screen),
-           child: SingleChildScrollView(
+          return Padding(
+            padding: EdgeInsets.symmetric(horizontal: WmSpacing.screen),
+            child: SingleChildScrollView(
               child: Column(
-                spacing: WmSpacing.md,
+                spacing: WmSpacing.lg,
                 children: [
                   PaymentCard(
                     lastFour: data.card.lastFour,
                     holderName: data.card.holderName,
                     expiry: data.card.expiry,
+                    frozen: appprovider.cardFrozen,
                   ),
                   Row(
+                    mainAxisAlignment: .spaceAround,
                     children: [
-                     WmRoundedButton('Freeze')
+                      WmRoundedButton(
+                        'Freeze',
+                        icon: CupertinoIcons.slash_circle,
+                        onPressed: () {
+                          ref
+                              .read(appProvider.notifier)
+                              .setState(cardFrozen: !appprovider.cardFrozen);
+                        },
+                      ),
+                      WmRoundedButton(
+                        'Show details',
+                        icon: CupertinoIcons.square_list,
+                      ),
+                      WmRoundedButton(
+                        'Limits',
+                        icon: CupertinoIcons.arrow_up_arrow_down_square,
+                      ),
                     ],
-                  )
+                  ),
+                  if (appprovider.walletStatus == .notAdded)
+                    WalletButton(onPressed: () {}),
+                  Column(
+                    children: [
+                      ListRow(  leading: Text('CARD', style: WmTypography.heading.copyWith(
+                        fontWeight: .w700, color: colors.textSecondary
+                      ),),),
+                      ListRow(
+                        leading: Text('Status'),
+                        trailing: StatusChip(
+                            appprovider.cardFrozen ? 'Inactive' : 'Active',
+                           status: .neutral ,
+                           withIcon: false,
+                          ),
+                      ),
+                      ListRow(
+                        leading: Text('Contactless payments'),
+                        trailing: Switch(
+                          value: appprovider.contactlessPayments,
+                         onChanged: (state) => ref.read(appProvider.notifier).setState(contactlessPayments: state),
+                        ),
+                      ),
+                       ListRow(
+                        leading: Text('Online payments'),
+                        trailing: Switch(
+                          value: appprovider.onlinePayments,
+                        onChanged: (state) => ref.read(appProvider.notifier).setState(onlinePayments: state),
+                        ),
+                      ),
+                    ],
+                  ),
                 ],
               ),
             ),
-         );
+          );
         },
       ),
     );

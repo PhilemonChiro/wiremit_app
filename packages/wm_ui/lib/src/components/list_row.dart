@@ -8,14 +8,14 @@ import 'wm_pressable.dart';
 class ListRow extends StatelessWidget {
   const ListRow({
     super.key,
-    required this.title,
+    this.title,
     this.subtitle,
     this.leading,
     this.trailing,
     this.onTap,
   });
 
-  final String title;
+  final String? title;
   final String? subtitle;
   final Widget? leading;
   final Widget? trailing;
@@ -39,7 +39,8 @@ class ListRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(title, style: WmTypography.body.copyWith(color: colors.textPrimary)),
+                if(title != null)
+                Text(title!, style: WmTypography.body.copyWith(color: colors.textPrimary)),
                 if (subtitle != null)
                   Text(
                     subtitle!,

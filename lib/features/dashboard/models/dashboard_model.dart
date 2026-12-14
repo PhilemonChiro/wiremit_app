@@ -73,6 +73,9 @@ extension type DashboardDto(Map<String, dynamic> json) {
         card['cvv'],
         WalletStatus.fromJson(card['walletStatus']),
         card['eligibleForWallet'],
+        card['frozen'],
+        card['contactlessPayments'], 
+        card['onlinePayments']
       ),
       IdentityStatus.fromJson(json['identity']['status']),
       [

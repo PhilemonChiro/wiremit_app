@@ -33,7 +33,11 @@ class _GalleryState extends State<Gallery> {
               StatusChip('Neutral', status: WmStatus.neutral),
               StatusChip('Success', status: WmStatus.success),
               StatusChip('Warning', status: WmStatus.warning),
-              StatusChip('Look straight', status: WmStatus.success, icon: CupertinoIcons.check_mark),
+              StatusChip(
+                'Look straight',
+                status: WmStatus.success,
+                icon: CupertinoIcons.check_mark,
+              ),
               AmountDisplay('20', hidden: true),
               ListRow(
                 leading: const Avatar('TM'),
@@ -84,21 +88,26 @@ class _GalleryState extends State<Gallery> {
                 actionLabel: 'Manage',
                 onAction: () {},
               ),
-             CardTile(
+              CardTile(
                 title: 'Wiremit Visa',
                 subTitle: '•••• 4417',
                 leading: BlankCard(),
-                trailing: StatusChip('Not in wallet', status: WmStatus.neutral, withBorder: true,withIcon: false,),
+                trailing: StatusChip(
+                  'Not in wallet',
+                  status: WmStatus.neutral,
+                  withBorder: true,
+                  withIcon: false,
+                ),
                 onTap: () {},
               ),
-      
+
               // Masked (default)
               const PaymentCard(
                 lastFour: '4417',
                 holderName: 'Rudo Moyo',
                 expiry: '08/29',
               ),
-      
+
               // Revealed (only after biometrics; test values, never real card data)
               const PaymentCard(
                 lastFour: '4417',
@@ -107,7 +116,7 @@ class _GalleryState extends State<Gallery> {
                 fullNumber: '4000 1234 5678 4417',
                 cvv: '123',
               ),
-      
+
               // Frozen
               const PaymentCard(
                 lastFour: '4417',
@@ -119,8 +128,8 @@ class _GalleryState extends State<Gallery> {
                 'assets/brand/Wiremit-logo.png',
                 // package: 'wm_ui',
                 height: 80,
-                color:
-                    colors.cardFace, // tints the one-colour wordmark to onCardFace
+                color: colors
+                    .cardFace, // tints the one-colour wordmark to onCardFace
                 semanticLabel: 'Wiremit',
               ),
               CodeInput(
@@ -143,7 +152,7 @@ class _GalleryState extends State<Gallery> {
                 onCompleted: (code) => {},
               ),
               StepIndicator(current: 1, total: 3, label: 'Identity document'),
-      
+
               PillSwitcher<DocumentType>(
                 segments: const {
                   DocumentType.passport: 'Passport',
@@ -183,17 +192,22 @@ class _GalleryState extends State<Gallery> {
                 progress: 1,
                 status: CameraFrameStatus.error,
               ),
-      
+
               WalletButton(onPressed: () {}),
+              WalletButton(platform: .google, onPressed: () {}),
               Text(
                 'Adds this card to Apple Wallet on this iPhone',
-                style: WmTypography.caption.copyWith(color: colors.textSecondary),
+                style: WmTypography.caption.copyWith(
+                  color: colors.textSecondary,
+                ),
               ),
               const SizedBox(height: WmSpacing.sm),
               WalletButton(onPressed: () {}, platform: WalletPlatform.google),
               Text(
                 'Adds this card to Google Wallet on this phone',
-                style: WmTypography.caption.copyWith(color: colors.textSecondary),
+                style: WmTypography.caption.copyWith(
+                  color: colors.textSecondary,
+                ),
               ),
               WmCheckbox(
                 value: termsAccepted,
@@ -206,7 +220,7 @@ class _GalleryState extends State<Gallery> {
                 linkLabel: 'Read the card terms',
                 onLinkTap: () {},
               ),
-              
+
               WmCheckbox(
                 value: termsAccepted,
                 onChanged: (state) {
