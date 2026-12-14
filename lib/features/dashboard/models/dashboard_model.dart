@@ -74,7 +74,7 @@ extension type DashboardDto(Map<String, dynamic> json) {
         WalletStatus.fromJson(card['walletStatus']),
         card['eligibleForWallet'],
       ),
-      IdentityStatus.fromJson(json['identityStatus']),
+      IdentityStatus.fromJson(json['identity']['status']),
       [
         for (final a in json['activity'])
           Activity(

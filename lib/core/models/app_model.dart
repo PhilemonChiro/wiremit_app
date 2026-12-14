@@ -1,6 +1,10 @@
-class AppModel {
-  const AppModel(this.cardInWallet, this.identityVerified, this.mainNavPageIndex);
+import 'package:wiremit_app/core/models/card_model.dart';
+import 'package:wiremit_app/core/models/identity_model.dart';
 
-  final bool cardInWallet, identityVerified;
+class AppModel {
+  const AppModel(this.walletStatus, this.identityStatus, this.mainNavPageIndex);
+
+  final WalletStatus walletStatus;
+  final IdentityStatus identityStatus;
   final int mainNavPageIndex;
 }

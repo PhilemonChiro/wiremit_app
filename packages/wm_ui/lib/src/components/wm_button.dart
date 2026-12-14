@@ -26,6 +26,7 @@ class WmButton extends StatelessWidget {
     : variant = WmButtonVariant.text,
       loading = false,
       loadingLabel = null;
+      
 
   final String label;
   final VoidCallback? onPressed;
@@ -112,6 +113,40 @@ class WmButton extends StatelessWidget {
           );
         },
       ),
+    );
+  }
+}
+
+
+
+class WmRoundedButton extends StatelessWidget {
+  const WmRoundedButton(this.label, {super.key,
+  this.color,
+  this.onPressed,
+  this.icon
+  });
+
+  final Color? color;
+  final String label;
+  final IconData? icon;
+  final Function? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+
+    return Column(
+      spacing: WmSpacing.sm,
+      children: [
+        Container(
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: color ?? context.wmColors.neutralBg,
+          ),
+          padding: EdgeInsets.all(15),
+          child: Icon(icon, size: 32),
+        ),
+        Text(label, style: WmTypography.caption),
+      ],
     );
   }
 }

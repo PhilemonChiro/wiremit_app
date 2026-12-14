@@ -1,6 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wiremit_app/core/models/app_model.dart';
+import 'package:wiremit_app/core/models/card_model.dart';
+import 'package:wiremit_app/core/models/identity_model.dart';
+import 'package:wiremit_app/features/dashboard/controllers/dashboard_controller.dart';
 import 'package:wiremit_app/features/dashboard/views/dashboard.dart';
 import 'package:wiremit_app/features/gallery/views/gallery.dart';
 import 'package:wm_ui/wm_ui.dart';
@@ -9,18 +13,37 @@ void main() {
   runApp(const ProviderScope(child: WiremitApp()));
 }
 
-// 1. State Notifier for the active navigation index
-class AppNotifier extends Notifier<int> {
+// 1. State Notifier
+class AppNotifier extends Notifier<AppModel> {
   @override
-  int build() => 0;
-  void setIndex(int index) => state = index;
+  AppModel build() {
+      ref.listen(dataProvider, (previous, next) {
+      final data = next.value;
+      print(data?.identityStatus);
+      if (data == null || previous?.value != null) return;
+      state = AppModel(
+        data.card.walletStatus,
+        data.identityStatus,
+        state.mainNavPageIndex,
+      );
+    });
+    return AppModel(WalletStatus.notAdded, IdentityStatus.notStarted, 0);
+  }
+
+  void setState({
+    WalletStatus? walletStatus,
+    IdentityStatus? identityStatus,
+    int? mainNavPageIndex,
+  }) {
+    state = AppModel(
+      walletStatus ?? state.walletStatus,
+      identityStatus ?? state.identityStatus,
+      mainNavPageIndex ?? state.mainNavPageIndex,
+    );
+  }
 }
 
-final navIndexProvider = NotifierProvider<AppNotifier, int>(
-  AppNotifier.new,
-);
-
-
+final appProvider = NotifierProvider<AppNotifier, AppModel>(AppNotifier.new);
 
 class WiremitApp extends StatelessWidget {
   const WiremitApp({super.key});
@@ -42,54 +65,50 @@ class WiremitApp extends StatelessWidget {
 }
 
 class NavigationContainer extends ConsumerWidget {
-  const new({super.key});
+  const NavigationContainer({super.key});
 
   static const _pages = [Dashboard(), Placeholder(), Placeholder(), Gallery()];
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final currentIndex = ref.watch(navIndexProvider);
+    final currentIndex = ref.watch(appProvider).mainNavPageIndex;
     final colors = context.wmColors;
     return Scaffold(
       body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20 ),
+        padding:  EdgeInsets.symmetric(horizontal: WmSpacing.screen),
         child: IndexedStack(index: currentIndex, children: _pages),
       ),
-      bottomNavigationBar: 
-         
-          Container(
-            decoration: BoxDecoration(
-              border: Border(top:BorderSide(color: colors.neutralBg))
+      bottomNavigationBar: Container(
+        decoration: BoxDecoration(
+          border: Border(top: BorderSide(color: colors.neutralBg)),
+        ),
+        child: NavigationBar(
+          selectedIndex: currentIndex,
+          onDestinationSelected: (index) {
+            ref.read(appProvider.notifier).setState(mainNavPageIndex: index);
+          },
+          animationDuration: Duration.zero,
+          indicatorShape: CircleBorder(),
+          destinations: [
+            NavigationDestination(
+              icon: Icon(CupertinoIcons.square_grid_2x2),
+              label: 'Home',
             ),
-            child: NavigationBar(
-              selectedIndex: currentIndex,
-              onDestinationSelected: (index) {
-                ref.read(navIndexProvider.notifier).setIndex(index);
-              },
-              animationDuration: Duration.zero,
-              indicatorShape: CircleBorder(),
-              destinations: [
-                NavigationDestination(
-                  icon: Icon(CupertinoIcons.square_grid_2x2),
-                  label: 'Home',
-                ),
-                NavigationDestination(
-                  icon: Icon(CupertinoIcons.creditcard),
-                  label: 'Cards',
-                ),
-                NavigationDestination(
-                  icon: Icon(CupertinoIcons.graph_square),
-                  label: 'Activity',
-                ),
-                NavigationDestination(
-                  icon: Icon(CupertinoIcons.person),
-                  label: 'Profile',
-                ),
-              ],
+            NavigationDestination(
+              icon: Icon(CupertinoIcons.creditcard),
+              label: 'Cards',
             ),
-          ),
-        
-      
+            NavigationDestination(
+              icon: Icon(CupertinoIcons.graph_square),
+              label: 'Activity',
+            ),
+            NavigationDestination(
+              icon: Icon(CupertinoIcons.person),
+              label: 'Profile',
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
