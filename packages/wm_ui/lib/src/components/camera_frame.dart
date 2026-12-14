@@ -83,12 +83,9 @@ class CameraFrame extends StatelessWidget {
               foregroundPainter: _RingPainter(
                 progress: value,
                 color: color!,
-                track: colors.divider,
+                track: colors.neutralBg,
               ),
-              child: Padding(
-                padding: const EdgeInsets.all(WmSpacing.md),
-                child: ClipOval(child: SizedBox.expand(child: content)),
-              ),
+              child: ClipOval(child: SizedBox.expand(child: content)),
             ),
           );
         },
@@ -139,7 +136,7 @@ class _RingPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    const stroke = 4.0;
+    const stroke = 8.0;
     final rect = (Offset.zero & size).deflate(stroke / 2);
     final paint = Paint()
       ..style = PaintingStyle.stroke

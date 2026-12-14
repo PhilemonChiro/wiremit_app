@@ -110,10 +110,12 @@ class _WalletState extends ConsumerState<Wallet> {
                   
                  }),
             
-            
+                  SizedBox(height: WmSpacing.sm),
                    Center(
                      child: WmPressable(
-                                 onTap: (){},
+                                 onTap: (){
+                                  Navigator.pop(context);
+                                 },
                                  builder: (_) => Text(
                                    'Cancel',
                                    style: WmTypography.button.copyWith(

@@ -8,13 +8,3 @@ final dataRepositoryProvider = Provider((_) => DataRepository());
 final dataProvider = FutureProvider<Dashboard>(
   (ref) => ref.watch(dataRepositoryProvider).load(),
 );
-
-class DashboardNotifier extends Notifier<int> {
-  @override
-  int build() => 0;
-  void setIndex(int index) => state = index;
-}
-
-final navIndexProvider = NotifierProvider<DashboardNotifier, int>(
-  DashboardNotifier.new,
-);
