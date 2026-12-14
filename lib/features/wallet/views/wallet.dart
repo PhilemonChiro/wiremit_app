@@ -7,7 +7,6 @@ import 'package:wiremit_app/core/views/error.dart';
 import 'package:wiremit_app/core/views/loading.dart';
 import 'package:wiremit_app/features/dashboard/controllers/dashboard_controller.dart';
 import 'package:wm_ui/wm_ui.dart';
-import 'package:wm_ui/src/components/wm_pressable.dart';
 
 
 class Wallet extends ConsumerStatefulWidget {

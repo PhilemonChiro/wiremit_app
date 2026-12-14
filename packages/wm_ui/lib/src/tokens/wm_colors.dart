@@ -22,6 +22,7 @@ class WmColors extends ThemeExtension<WmColors> {
     required this.neutralBg,
     required this.cardFace,
     required this.onCardFace,
+    required this.transparent
   });
 
   // Brand / actions
@@ -53,12 +54,13 @@ class WmColors extends ThemeExtension<WmColors> {
   // Card artwork
   final Color cardFace;
   final Color onCardFace;
+  final Color transparent;
 
   static const light = WmColors(
     primary: Color(0xFF0F7A4A),
     primaryPressed: Color(0xFF0A5F39),
     onPrimary: Color(0xFFFFFFFF),
-    background: Color.fromARGB(255, 255, 255, 255),
+    background: Color(0xFFFFFFFF),
     surface: Color(0xFFFFFFFF),
     textPrimary: Color(0xFF111113),
     textSecondary: Color(0xFF5E5E66),
@@ -67,12 +69,13 @@ class WmColors extends ThemeExtension<WmColors> {
     success: Color(0xFF0F7A4A),
     warning: Color(0xFF94560A),
     error: Color(0xFFC4251C),
-    successBg: Color.fromARGB(255, 192, 255, 222),
-    warningBg: Color.fromARGB(255, 255, 232, 194),
-    errorBg: Color.fromARGB(255, 255, 207, 199),
-    neutralBg: Color.fromARGB(255, 223, 223, 223),
+    successBg: Color(0xFFC0FFDE),
+    warningBg: Color(0xFFFFE8C2),
+    errorBg: Color(0xFFFFCFC7),
+    neutralBg: Color(0xFFDFDFDF),
     cardFace: Color(0xFF0B3D2A),
     onCardFace: Color(0xFFF2F2F5),
+    transparent: Color(0x00000000)
   );
 
   static const dark = WmColors(
@@ -94,6 +97,7 @@ class WmColors extends ThemeExtension<WmColors> {
     neutralBg: Color(0xFF2C2C2E),
     cardFace: Color(0xFF1F6B40),
     onCardFace: Color(0xFFF2F2F5),
+    transparent: Color(0x00000000)
   );
 
   @override
@@ -116,6 +120,7 @@ class WmColors extends ThemeExtension<WmColors> {
     Color? neutralBg,
     Color? cardFace,
     Color? onCardFace,
+    Color? transparent
   }) {
     return WmColors(
       primary: primary ?? this.primary,
@@ -136,6 +141,7 @@ class WmColors extends ThemeExtension<WmColors> {
       neutralBg: neutralBg ?? this.neutralBg,
       cardFace: cardFace ?? this.cardFace,
       onCardFace: onCardFace ?? this.onCardFace,
+      transparent: transparent ?? this.transparent
     );
   }
 
@@ -162,6 +168,7 @@ class WmColors extends ThemeExtension<WmColors> {
       neutralBg: l(neutralBg, other.neutralBg),
       cardFace: l(cardFace, other.cardFace),
       onCardFace: l(onCardFace, other.onCardFace),
+      transparent: l(transparent, other.transparent)
     );
   }
 }

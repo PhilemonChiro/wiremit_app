@@ -36,7 +36,7 @@ class _VerifyState extends ConsumerState<Identity> {
                 total: steps.length,
                 label: steps[currentStep-1].label,
               ),
-              steps[currentStep-1].page
+              Expanded(child: steps[currentStep-1].page)
             ],
           ),
         ),

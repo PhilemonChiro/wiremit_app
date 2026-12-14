@@ -6,10 +6,10 @@ import '../tokens/tokens.dart';
 /// Visual tone of a status. The app maps its own statuses onto these:
 /// Pending → warning, Paid/Active → success, Failed → error,
 /// Cancelled → neutral (brief's rule).
-enum WmStatus { success, warning, error, neutral }
+enum WmStatus { success, warning, error, neutral, transparent  }
 
 class StatusChip extends StatelessWidget {
-  const StatusChip(this.label, {super.key, required this.status,this.icon,this.withBorder = false,this.withIcon = true});
+  const StatusChip(this.label, {super.key,  this.status = .transparent,this.icon,this.withBorder = false,this.withIcon = true});
 
   final String label;
   final WmStatus status;
@@ -27,6 +27,7 @@ class StatusChip extends StatelessWidget {
       WmStatus.warning => (colors.warningBg, colors.warning, colors.textPrimary),
       WmStatus.error => (colors.errorBg, colors.error, colors.textPrimary),
       WmStatus.neutral => (colors.neutralBg, colors.textSecondary, colors.textPrimary),
+      WmStatus.transparent => (colors.transparent, colors.textSecondary, colors.textPrimary)
     };
 
     return Semantics(
