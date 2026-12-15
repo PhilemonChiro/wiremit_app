@@ -16,6 +16,11 @@ dependencies:
   cupertino_icons: ^2.0.0
   flutter_riverpod: ^3.5.0
   local_auth: ^3.0.3
+  camera: ^0.12.2
+  file_picker: ^13.6.3
+  permission_handler: ^13.1.1
+  flutter_secure_storage: ^11.2.0
+  cryptography: ^2.9.0
 
 dev_dependencies:
   flutter_test:

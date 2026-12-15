@@ -68,12 +68,13 @@ class ResultView extends StatelessWidget {
         Row(
           spacing: WmSpacing.sm,
           children: [
-            Expanded(
-              child: WmButton(
-                'Back',
-                onPressed: onBack ?? () => Navigator.of(context).maybePop(),
+            if (!success)
+              Expanded(
+                child: WmButton(
+                  'Back',
+                  onPressed: onBack ?? () => Navigator.of(context).maybePop(),
+                ),
               ),
-            ),
             Expanded(child: WmButton(actionLabel, onPressed: onAction)),
           ],
         ),

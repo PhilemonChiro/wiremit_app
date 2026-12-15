@@ -1,5 +1,8 @@
 import 'dart:async';
+import 'dart:typed_data';
 
+import 'package:camera/camera.dart';
+import 'package:wiremit_app/features/identity/controllers/camera_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wiremit_app/features/identity/controllers/identity_controller.dart';
 import 'package:wiremit_app/features/identity/models/liveness_model.dart';
@@ -62,12 +65,21 @@ class LivenessNotifier extends Notifier<LivenessModel> {
       progress: result == .passed ? 1 : 0,
       result: result,
     );
-    if (result != .passed) return;
+    if (result == .passed) _takeSelfie();
+  }
+
+  Future<void> _takeSelfie() async {
+    Uint8List? photo;
+    try {
+      photo = await ref.read(cameraProvider(.front).notifier).capture();
+    } on CameraException {
+      if (ref.mounted) retry();
+      return;
+    }
     // Show the green ring for a moment before moving on.
-    _timer = Timer(
-      const Duration(milliseconds: 800),
-      ref.read(identityProvider.notifier).livenessPassed,
-    );
+    await Future<void>.delayed(const Duration(milliseconds: 800));
+    if (!ref.mounted) return;
+    await ref.read(identityProvider.notifier).livenessPassed(photo);
   }
 }
 

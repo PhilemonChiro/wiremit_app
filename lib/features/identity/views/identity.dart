@@ -10,6 +10,7 @@ import 'package:wiremit_app/features/identity/views/liveness_step.dart';
 import 'package:wiremit_app/features/identity/views/review_step.dart';
 import 'package:wiremit_app/features/identity/views/verification_step.dart';
 import 'package:wm_ui/wm_ui.dart';
+import 'package:wiremit_app/features/identity/views/camera_gate.dart';
 
 class Identity extends ConsumerWidget {
   const Identity({super.key});
@@ -54,7 +55,10 @@ class Identity extends ConsumerWidget {
                 Expanded(
                   child: switch (step) {
                     .document => const VerificationStep(),
-                    .liveness => const LivenessStep(),
+                    .liveness => CameraGate(
+                      lens: .front,
+                      builder: (preview) => LivenessStep(preview: preview),
+                    ),
                     .review => const ReviewStep(),
                     .submitted => ResultView(
                       success: true,

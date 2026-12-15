@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wiremit_app/features/identity/controllers/identity_controller.dart';
 import 'package:wm_ui/wm_ui.dart';
+import 'package:camera/camera.dart';
+import 'package:wiremit_app/features/identity/controllers/camera_controller.dart';
+import 'package:wiremit_app/features/identity/views/camera_gate.dart';
 
 import '../models/identity_model.dart';
 
@@ -14,12 +17,36 @@ class VerificationStep extends ConsumerStatefulWidget {
 }
 
 class _VerifyStepState extends ConsumerState<VerificationStep> {
-  DocumentType selectedDocumentType = DocumentType.passport;
+  CameraLensDirection lens = .back;
+  bool busy = false;
+
+  Future<void> run(Future<String?> Function() action) async {
+    setState(() => busy = true);
+    final message = await action();
+    if (!mounted) return;
+    setState(() => busy = false);
+    if (message == null) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  Future<String?> takePhoto() async {
+    final identity = ref.read(identityProvider.notifier);
+    try {
+      final photo = await ref.read(cameraProvider(lens).notifier).capture();
+      await identity.documentCaptured(photo);
+      return null;
+    } on CameraException {
+      return 'We couldn\'t take the photo. Please try again.';
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final colors = context.wmColors;
     final notifier = ref.read(identityProvider.notifier);
+    final camera = ref.watch(cameraProvider(lens)).status;
+    final canCapture = !busy && (camera == .ready || camera == .unavailable);
 
     return Column(
       children: [
@@ -34,7 +61,10 @@ class _VerifyStepState extends ConsumerState<VerificationStep> {
                 selected: ref.watch(identityProvider).documentType,
                 onChanged: notifier.selectDocument,
               ),
-              CameraFrame.document(),
+              CameraGate(
+                lens: lens,
+                builder: (preview) => CameraFrame.document(preview: preview),
+              ),
               Text(
                 'Fit the photo page inside the frame',
                 style: WmTypography.caption,
@@ -59,7 +89,7 @@ class _VerifyStepState extends ConsumerState<VerificationStep> {
           mainAxisAlignment: .spaceEvenly,
           children: [
             WmPressable(
-              onTap: () {},
+              onTap: busy ? null : () => run(notifier.uploadDocument),
               builder: (_) => Text(
                 'Upload a file',
                 style: WmTypography.button.copyWith(
@@ -73,7 +103,7 @@ class _VerifyStepState extends ConsumerState<VerificationStep> {
 
             WmPressable(
               semanticLabel: 'Take photo',
-              onTap: notifier.documentCaptured,
+              onTap: canCapture ? () => run(takePhoto) : null,
               builder: (_) => Stack(
                 alignment: .center,
                 children: [
@@ -93,7 +123,7 @@ class _VerifyStepState extends ConsumerState<VerificationStep> {
                     width: 57,
                     height: 57,
                     decoration: BoxDecoration(
-                      color: colors.primary,
+                      color: canCapture ? colors.primary : colors.neutralBg,
                       shape: .circle,
                     ),
                   ),
@@ -101,8 +131,11 @@ class _VerifyStepState extends ConsumerState<VerificationStep> {
               ),
             ),
             IconButton(
+              tooltip: 'Switch camera',
               icon: Icon(CupertinoIcons.camera_rotate),
-              onPressed: () {},
+              onPressed: camera == .ready && !busy
+                  ? () => setState(() => lens = lens == .back ? .front : .back)
+                  : null,
             ),
           ],
         ),

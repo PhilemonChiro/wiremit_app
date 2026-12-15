@@ -44,3 +44,14 @@ WmStatus toWmStatus(ActivityStatus status) {
 String get walletName => WalletButton.current == WalletPlatform.apple
     ? 'Apple Wallet'
     : 'Google Wallet';
+
+const documentExtensions = ['jpg', 'jpeg', 'png', 'pdf'];
+
+/// Returns what is wrong with an uploaded document, or null if it is fine.
+String? validateDocument(String name, int bytes) {
+  if (!documentExtensions.contains(name.split('.').last.toLowerCase())) {
+    return 'Choose a JPG, PNG or PDF file.';
+  }
+  if (bytes > 5 * 1024 * 1024) return 'Choose a file smaller than 5 MB.';
+  return null;
+}

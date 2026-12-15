@@ -8,7 +8,9 @@ import 'package:wiremit_app/features/identity/models/liveness_model.dart';
 import 'package:wm_ui/wm_ui.dart';
 
 class LivenessStep extends ConsumerWidget {
-  const LivenessStep({super.key});
+  const LivenessStep({super.key, this.preview});
+
+  final Widget? preview;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -41,6 +43,7 @@ class LivenessStep extends ConsumerWidget {
             child: CameraFrame.face(
               progress: liveness.progress,
               status: passed ? .success : .idle,
+              preview: preview,
             ),
           ),
         ),

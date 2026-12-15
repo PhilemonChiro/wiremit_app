@@ -29,7 +29,10 @@ class _ReviewStepState extends ConsumerState<ReviewStep> {
                 CardTile(
                   title: identity.documentType.label,
                   subTitle: 'Clear and readable',
-                  leading: const Icon(CupertinoIcons.doc_text, size: 32),
+                  leading: const _Photo(
+                    IdentityNotifier.document,
+                    CupertinoIcons.doc_text,
+                  ),
                   trailing: _Retake(
                     'Retake document',
                     onTap: () => notifier.goTo(.document),
@@ -38,9 +41,9 @@ class _ReviewStepState extends ConsumerState<ReviewStep> {
                 CardTile(
                   title: 'Selfie check',
                   subTitle: 'Liveness passed',
-                  leading: const Icon(
+                  leading: const _Photo(
+                    IdentityNotifier.selfie,
                     CupertinoIcons.person_crop_circle,
-                    size: 32,
                   ),
                   trailing: _Retake(
                     'Retake selfie check',
@@ -105,6 +108,32 @@ class _Retake extends StatelessWidget {
           decoration: TextDecoration.underline,
           decorationColor: colors.textPrimary,
         ),
+      ),
+    );
+  }
+}
+
+/// Thumbnail, or [icon] for a PDF and when there is no camera.
+class _Photo extends ConsumerWidget {
+  const _Photo(this.name, this.icon);
+
+  final String name;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final photo = ref.watch(photoProvider(name)).value;
+    final fallback = Icon(icon, size: 32);
+    if (photo == null) return fallback;
+    return ClipRRect(
+      borderRadius: WmRadius.inputAll,
+      child: Image.memory(
+        photo,
+        height: 44,
+        fit: BoxFit.cover,
+        cacheWidth: 168, // decode small: the full photo would waste memory
+        excludeFromSemantics: true,
+        errorBuilder: (_, _, _) => fallback,
       ),
     );
   }
