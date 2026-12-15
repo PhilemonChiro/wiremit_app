@@ -34,9 +34,7 @@ class CardInfo {
   String longLastFour() =>
       '•••• •••• •••• ${pan.substring(pan.length - 4, pan.length)}';
 
-      /// Only for the revealed card, after the customer confirms it's them.
-String formattedPan() =>
-    pan.replaceAllMapped(RegExp(r'.{4}'), (m) => '${m[0]} ').trim();
+  /// Only for the revealed card, after the customer confirms it's them.
+  String formattedPan() =>
+      pan.replaceAllMapped(RegExp(r'.{4}'), (m) => '${m[0]} ').trim();
 }
-
-

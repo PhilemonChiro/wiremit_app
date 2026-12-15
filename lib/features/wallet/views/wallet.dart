@@ -11,8 +11,6 @@ import 'package:wiremit_app/features/dashboard/models/dashboard_model.dart';
 import 'package:wiremit_app/features/wallet/controllers/wallet_controller.dart';
 import 'package:wm_ui/wm_ui.dart';
 
-
-
 // class _WalletState extends ConsumerState<Wallet> {
 //   final platform = switch (Platform.operatingSystem) {
 //     'android' => 'Google',
@@ -78,8 +76,7 @@ class Wallet extends ConsumerWidget {
                         key: const ValueKey('tooManyAttempts'),
                         icon: CupertinoIcons.lock,
                         title: 'Too many wrong codes',
-                        message:
-                            'To keep your card safe, we stopped adding it. Your card still works as normal and you can try again from your card.',
+                        message: 'To keep your card safe, we stopped adding it. Your card still works as normal and you can try again from your card.',
                         actionLabel: 'Back to card',
                         onAction: close,
                       ),

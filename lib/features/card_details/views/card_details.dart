@@ -64,7 +64,7 @@ class _CardDetailsState extends ConsumerState<CardDetails> {
                         icon: revealed
                             ? CupertinoIcons.eye_slash
                             : CupertinoIcons.square_list,
-                        onPressed: () => toggleDetails(ref,context),
+                        onPressed: () => toggleDetails(ref, context),
                       ),
                     ),
                     WmRoundedButton(

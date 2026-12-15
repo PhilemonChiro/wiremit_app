@@ -1,12 +1,13 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wiremit_app/features/identity/controllers/identity_controller.dart';
 import 'package:wm_ui/wm_ui.dart';
 
 class ReviewStep extends ConsumerStatefulWidget {
   const ReviewStep({super.key});
 
   @override
-  ConsumerState<ConsumerStatefulWidget> createState() => _ReviewStepState();
+  ConsumerState<ReviewStep> createState() => _ReviewStepState();
 }
 
 class _ReviewStepState extends ConsumerState<ReviewStep> {
@@ -15,92 +16,96 @@ class _ReviewStepState extends ConsumerState<ReviewStep> {
   @override
   Widget build(BuildContext context) {
     final colors = context.wmColors;
-    return Column(
-      spacing: WmSpacing.lg,
-      children: [
-        CardTile(
-          title: 'Passport photo page',
-          subTitle: 'Clear and readable',
-          leading: ClipRRect(
-            borderRadius: BorderRadius.circular(WmRadius.card),
-            child: Image.network(
-              'https://images.pexels.com/photos/31848622/pexels-photo-31848622.jpeg',
-            ),
-          ),
-          trailing: WmPressable(
-            onTap: () {
-              Navigator.pop(context);
-            },
-            builder: (_) => Text(
-              'Retake',
-              style: WmTypography.button.copyWith(
-                color: colors.textPrimary,
-                fontWeight: FontWeight.w700,
-                decoration: TextDecoration.underline,
-                decorationColor: colors.textPrimary,
-              ),
-            ),
-          ),
-          onTap: () {},
-        ),
-        CardTile(
-          title: 'Selfie check',
-          subTitle: 'liveness passed',
-          leading: ClipOval(
-            child: Image.network(
-              'https://images.pexels.com/photos/31848622/pexels-photo-31848622.jpeg',
-            ),
-          ),
-          trailing: WmPressable(
-            onTap: () {
-              Navigator.pop(context);
-            },
-            builder: (_) => Text(
-              'Retake',
-              style: WmTypography.button.copyWith(
-                color: colors.textPrimary,
-                fontWeight: FontWeight.w700,
-                decoration: TextDecoration.underline,
-                decorationColor: colors.textPrimary,
-              ),
-            ),
-          ),
-          onTap: () {},
-        ),
-        SizedBox(height: WmSpacing.md),
-        WmCheckbox(
-          value: consentConfirmed,
-          onChanged: (state) {
-            setState(() {
-              consentConfirmed = state;
-            });
-          },
-          label: 'I confirm these photos are of me and agree to Wiremit checking them to verify my identity',
-        ),
-        Row(
-          crossAxisAlignment: .start,
-          spacing: WmSpacing.md,
-          children: [
-            Container(
-              height: 18,
-              width: 18,
-              decoration: BoxDecoration(
-                shape: .circle,
-                border: Border.all(color: colors.textSecondary),
-              ),
-            ),
-            Flexible(
-              child: Text(
-                'Your photos are encrypted on this phone and delted once submitted',
-                style: WmTypography.caption,
-              ),
-            ),
-          ],
-        ),
-        Spacer(),
+    final identity = ref.watch(identityProvider);
+    final notifier = ref.read(identityProvider.notifier);
 
-        WmButton('Submit', onPressed: () {}, active: consentConfirmed),
+    return Column(
+      children: [
+        Expanded(
+          child: SingleChildScrollView(
+            child: Column(
+              spacing: WmSpacing.lg,
+              children: [
+                CardTile(
+                  title: identity.documentType.label,
+                  subTitle: 'Clear and readable',
+                  leading: const Icon(CupertinoIcons.doc_text, size: 32),
+                  trailing: _Retake(
+                    'Retake document',
+                    onTap: () => notifier.goTo(.document),
+                  ),
+                ),
+                CardTile(
+                  title: 'Selfie check',
+                  subTitle: 'Liveness passed',
+                  leading: const Icon(
+                    CupertinoIcons.person_crop_circle,
+                    size: 32,
+                  ),
+                  trailing: _Retake(
+                    'Retake selfie check',
+                    onTap: () => notifier.goTo(.liveness),
+                  ),
+                ),
+                WmCheckbox(
+                  value: consentConfirmed,
+                  onChanged: (value) =>
+                      setState(() => consentConfirmed = value),
+                  label: 'I confirm these photos are of me and agree to Wiremit checking them to verify my identity',
+                ),
+                Row(
+                  spacing: WmSpacing.md,
+                  children: [
+                    Icon(
+                      CupertinoIcons.lock,
+                      size: WmSizes.icon,
+                      color: colors.textSecondary,
+                    ),
+                    const Expanded(
+                      child: Text(
+                        'Your photos are encrypted on this phone and deleted once submitted',
+                        style: WmTypography.caption,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+        WmButton(
+          'Submit',
+          active: consentConfirmed,
+          loading: identity.submitting,
+          loadingLabel: 'Submitting…',
+          onPressed: notifier.submit,
+        ),
       ],
+    );
+  }
+}
+
+class _Retake extends StatelessWidget {
+  const _Retake(this.semanticLabel, {required this.onTap});
+
+  final String semanticLabel;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.wmColors;
+    return WmPressable(
+      onTap: onTap,
+      semanticLabel: semanticLabel,
+      builder: (_) => Text(
+        'Retake',
+        style: WmTypography.button.copyWith(
+          color: colors.textPrimary,
+          fontWeight: FontWeight.w700,
+          decoration: TextDecoration.underline,
+          decorationColor: colors.textPrimary,
+        ),
+      ),
     );
   }
 }

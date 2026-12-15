@@ -1,46 +1,82 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wiremit_app/features/identity/controllers/identity_controlller.dart';
+import 'package:wiremit_app/core/views/result.dart';
+import 'package:wiremit_app/features/identity/controllers/identity_controller.dart';
+import 'package:wiremit_app/features/identity/controllers/liveness_controller.dart';
+import 'package:wiremit_app/features/identity/models/liveness_model.dart';
 import 'package:wm_ui/wm_ui.dart';
 
-class LivenessStep extends ConsumerStatefulWidget {
+class LivenessStep extends ConsumerWidget {
   const LivenessStep({super.key});
 
   @override
-  ConsumerState<ConsumerStatefulWidget> createState() => _LivenessStepState();
-}
+  Widget build(BuildContext context, WidgetRef ref) {
+    final liveness = ref.watch(livenessProvider);
+    final LivenessModel(:checks, :done, :result) = liveness;
 
-class _LivenessStepState extends ConsumerState<LivenessStep> {
-  @override
-  Widget build(BuildContext context) {
+    ref.listen(livenessProvider, (previous, next) {
+      if (next.done > (previous?.done ?? 0)) HapticFeedback.mediumImpact();
+    });
+
+    if (result == .failed || result == .timedOut) {
+      return ResultView(
+        icon: CupertinoIcons.person_crop_circle_badge_exclam,
+        title: 'Liveness failed',
+        message: result == .timedOut
+            ? 'We ran out of time. Hold your phone at eye level and follow each prompt as it appears.'
+            : 'We couldn\'t see your face clearly. Find good light, take off glasses or a hat, and keep your face inside the oval.',
+        actionLabel: 'Try again',
+        onAction: ref.read(livenessProvider.notifier).retry,
+        onBack: () => ref.read(identityProvider.notifier).goTo(.document),
+      );
+    }
+
+    final passed = result == .passed;
     return Column(
       spacing: WmSpacing.lg,
       children: [
-        GestureDetector(
-          onTap: () {
-            ref.read(stepNavProvider.notifier).setIndex(3);
-          },
-          child: CameraFrame.face(progress: 0.55),
+        Expanded(
+          child: Center(
+            child: CameraFrame.face(
+              progress: liveness.progress,
+              status: passed ? .success : .idle,
+            ),
+          ),
         ),
-        Text('Turn your head slowly to the left', style: WmTypography.title),
-        Text('Good light, no glasses or hat', style: WmTypography.caption),
-        Row(
-          mainAxisAlignment: .spaceEvenly,
+        // Read out by screen readers each time the prompt changes.
+        Semantics(
+          liveRegion: true,
+          child: Text(
+            passed ? 'All done' : checks[done].prompt,
+            style: WmTypography.title,
+            textAlign: TextAlign.center,
+          ),
+        ),
+        const Text(
+          'Good light, no glasses or hat',
+          style: WmTypography.caption,
+        ),
+        Wrap(
+          alignment: .center,
+          spacing: WmSpacing.sm,
+          runSpacing: WmSpacing.sm,
           children: [
-            StatusChip(
-              'Look straight',
-              icon: CupertinoIcons.check_mark,
-              status: .neutral,
-            ),
-            StatusChip(
-              'Blink',
-              icon: CupertinoIcons.check_mark,
-              status: .neutral,
-            ),
-            StatusChip('Turn left', withBorder: true, withIcon: false),
-            StatusChip('Smile', withBorder: true, withIcon: false),
+            for (final (i, check) in checks.indexed)
+              StatusChip(
+                check.label,
+                icon: CupertinoIcons.check_mark,
+                withIcon: i < done,
+                withBorder: i >= done,
+                status: i < done
+                    ? .success
+                    : i == done
+                    ? .neutral
+                    : .transparent,
+              ),
           ],
         ),
+        const SizedBox(height: WmSpacing.lg),
       ],
     );
   }

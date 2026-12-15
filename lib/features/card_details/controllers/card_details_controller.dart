@@ -7,7 +7,9 @@ import 'package:local_auth/local_auth.dart';
 final localAuthProvider = Provider((_) => LocalAuthentication());
 
 class RevealNotifier extends Notifier<int> {
-  static const seconds = 30; /// Seconds left before the card details hide again.
+  static const seconds = 30;
+
+  /// Seconds left before the card details hide again.
   Timer? _timer;
 
   @override
@@ -63,7 +65,5 @@ Future<void> toggleDetails(WidgetRef ref, BuildContext context) async {
   if (ref.read(revealProvider) > 0) return reveal.hide();
   final message = await reveal.reveal();
   if (message == null || !context.mounted) return;
-  ScaffoldMessenger.of(
-    context,
-  ).showSnackBar(SnackBar(content: Text(message)));
+  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
 }

@@ -106,6 +106,16 @@ class _State extends ConsumerState<Dashboard> {
                       ),
                     );
                   },
+                )
+              else if (appprovider.identityStatus == .inReview)
+                const WmBanner(
+                  icon: CupertinoIcons.clock,
+                  message: 'Your identity is being reviewed',
+                )
+              else
+                const WmBanner(
+                  icon: CupertinoIcons.checkmark_seal,
+                  message: 'Your identity is verified',
                 ),
               SectionHeader('Your card', actionLabel: 'Manage'),
 

@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wiremit_app/features/identity/controllers/identity_controlller.dart';
+import 'package:wiremit_app/features/identity/controllers/identity_controller.dart';
 import 'package:wm_ui/wm_ui.dart';
 
 import '../models/identity_model.dart';
@@ -19,6 +19,8 @@ class _VerifyStepState extends ConsumerState<VerificationStep> {
   @override
   Widget build(BuildContext context) {
     final colors = context.wmColors;
+    final notifier = ref.read(identityProvider.notifier);
+
     return Column(
       children: [
         Expanded(
@@ -26,17 +28,11 @@ class _VerifyStepState extends ConsumerState<VerificationStep> {
             spacing: WmSpacing.md,
             children: [
               PillSwitcher<DocumentType>(
-                segments: const {
-                  DocumentType.passport: 'Passport',
-                  DocumentType.nationalId: 'National ID',
-                  DocumentType.licence: 'Licence',
+                segments: {
+                  for (final type in DocumentType.values) type: type.label,
                 },
-                selected: selectedDocumentType,
-                onChanged: (DocumentType doctype) {
-                  setState(() {
-                    selectedDocumentType = doctype;
-                  });
-                },
+                selected: ref.watch(identityProvider).documentType,
+                onChanged: notifier.selectDocument,
               ),
               CameraFrame.document(),
               Text(
@@ -76,9 +72,8 @@ class _VerifyStepState extends ConsumerState<VerificationStep> {
             ),
 
             WmPressable(
-              onTap: () {
-                ref.read(stepNavProvider.notifier).setIndex(2);
-              },
+              semanticLabel: 'Take photo',
+              onTap: notifier.documentCaptured,
               builder: (_) => Stack(
                 alignment: .center,
                 children: [

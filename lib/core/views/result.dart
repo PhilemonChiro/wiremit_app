@@ -10,12 +10,14 @@ class ResultView extends StatelessWidget {
     required this.message,
     required this.actionLabel,
     required this.onAction,
+    this.onBack,
     this.success = false,
   });
 
   final IconData icon;
   final String title, message, actionLabel;
   final VoidCallback onAction;
+  final VoidCallback? onBack;
   final bool success;
 
   @override
@@ -62,7 +64,19 @@ class ResultView extends StatelessWidget {
             ),
           ),
         ),
-        WmButton(actionLabel, onPressed: onAction),
+
+        Row(
+          spacing: WmSpacing.sm,
+          children: [
+            Expanded(
+              child: WmButton(
+                'Back',
+                onPressed: onBack ?? () => Navigator.of(context).maybePop(),
+              ),
+            ),
+            Expanded(child: WmButton(actionLabel, onPressed: onAction)),
+          ],
+        ),
       ],
     );
   }
