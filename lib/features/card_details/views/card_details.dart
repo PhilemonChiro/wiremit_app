@@ -8,6 +8,7 @@ import 'package:wiremit_app/features/wallet/views/wallet.dart';
 import 'package:wiremit_app/main.dart';
 import 'package:wm_ui/wm_ui.dart';
 import 'package:wiremit_app/core/helper.dart';
+import 'package:wiremit_app/features/card_details/controllers/card_details_controller.dart';
 
 class CardDetails extends ConsumerStatefulWidget {
   const CardDetails({super.key});
@@ -22,6 +23,9 @@ class _CardDetailsState extends ConsumerState<CardDetails> {
     final dataprovider = ref.watch(dataProvider);
     final appprovider = ref.watch(appProvider);
     final colors = context.wmColors;
+    final secondsLeft = ref.watch(revealProvider);
+    final revealed = secondsLeft > 0;
+
     return Scaffold(
       appBar: AppBar(title: Text('Your card', style: WmTypography.title)),
       body: dataprovider.when(
@@ -37,6 +41,8 @@ class _CardDetailsState extends ConsumerState<CardDetails> {
                   lastFour: data.card.longLastFour(),
                   holderName: data.card.holderName,
                   expiry: data.card.expiry,
+                  fullNumber: revealed ? data.card.formattedPan() : null,
+                  cvv: revealed ? data.card.cvv : null,
                   frozen: appprovider.cardFrozen,
                 ),
                 Row(
@@ -51,9 +57,15 @@ class _CardDetailsState extends ConsumerState<CardDetails> {
                             .setState(cardFrozen: !appprovider.cardFrozen);
                       },
                     ),
-                    WmRoundedButton(
-                      'Show details',
-                      icon: CupertinoIcons.square_list,
+                    SizedBox(
+                      width: 100,
+                      child: WmRoundedButton(
+                        revealed ? 'Hide in ${secondsLeft}s' : 'Show details',
+                        icon: revealed
+                            ? CupertinoIcons.eye_slash
+                            : CupertinoIcons.square_list,
+                        onPressed: () => toggleDetails(ref,context),
+                      ),
                     ),
                     WmRoundedButton(
                       'Limits',

@@ -66,5 +66,7 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSFaceIDUsageDescription</key>
+		<string>Wiremit uses Face ID to confirm it's you before showing your card details.</string>
 </dict>
 </plist>

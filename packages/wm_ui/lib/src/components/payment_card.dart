@@ -104,6 +104,7 @@ class PaymentCard extends StatelessWidget {
                               const Spacer(),
                               AnimatedSwitcher(
                                 duration: duration,
+                                reverseDuration: Duration.zero, // Hide at once, no fade on the way out.
                                 switchInCurve: WmMotion.curve,
                                 switchOutCurve: WmMotion.curve,
                                 child: FittedBox(
