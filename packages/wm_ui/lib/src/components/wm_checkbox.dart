@@ -48,8 +48,7 @@ class WmCheckbox extends StatelessWidget {
                     }
                   : null,
               child: Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-
+                crossAxisAlignment: .start,
                 children: [
                   AnimatedContainer(
                     duration: duration,
@@ -89,12 +88,14 @@ class WmCheckbox extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: WmSpacing.md),
-                  Text(
-                    label,
-                    style: WmTypography.body.copyWith(
-                      color: enabled
-                          ? colors.textPrimary
-                          : colors.textSecondary,
+                  Flexible(
+                    child: Text(
+                      label,
+                      style: WmTypography.body.copyWith(
+                        color: enabled
+                            ? colors.textPrimary
+                            : colors.textSecondary,
+                      ),
                     ),
                   ),
                      if (linkLabel != null)
