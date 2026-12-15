@@ -1,5 +1,3 @@
-import 'dart:ui' show FontFeature;
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -149,12 +147,12 @@ class _Box extends StatelessWidget {
     final (borderColor, width) = !enabled
         ? (colors.divider, 1.0)
         : error
-            ? (colors.error, 1.5)
-            : active
-                ? (colors.primary, 2.0)
-                : digit != ''
-                    ? (colors.textPrimary, 2.5)
-                    : (colors.border, 1.0);
+        ? (colors.error, 1.5)
+        : active
+        ? (colors.primary, 2.0)
+        : digit != ''
+        ? (colors.textPrimary, 2.5)
+        : (colors.border, 1.0);
 
     return AnimatedContainer(
       duration: WmMotion.of(context),

@@ -18,11 +18,10 @@ class _LivenessStepState extends ConsumerState<LivenessStep> {
       children: [
         GestureDetector(
           onTap: () {
-                ref.read(
-                  stepNavProvider.notifier
-                 ).setIndex(3);
+            ref.read(stepNavProvider.notifier).setIndex(3);
           },
-          child: CameraFrame.face(progress: 0.55)),
+          child: CameraFrame.face(progress: 0.55),
+        ),
         Text('Turn your head slowly to the left', style: WmTypography.title),
         Text('Good light, no glasses or hat', style: WmTypography.caption),
         Row(

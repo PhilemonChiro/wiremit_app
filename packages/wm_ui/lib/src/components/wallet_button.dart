@@ -15,15 +15,22 @@ class WalletButton extends StatelessWidget {
   /// Override for the gallery; defaults to the device's platform.
   final WalletPlatform? platform;
 
-  static WalletPlatform get current => defaultTargetPlatform == TargetPlatform.iOS
+  static WalletPlatform get current =>
+      defaultTargetPlatform == TargetPlatform.iOS
       ? WalletPlatform.apple
       : WalletPlatform.google;
 
   @override
   Widget build(BuildContext context) {
     final (asset, label) = switch (platform ?? current) {
-      WalletPlatform.apple => ('assets/wallet/add_to_apple_wallet.png', 'Add to Apple Wallet'),
-      WalletPlatform.google => ('assets/wallet/add_to_google_wallet.png', 'Add to Google Wallet'),
+      WalletPlatform.apple => (
+        'assets/wallet/add_to_apple_wallet.png',
+        'Add to Apple Wallet',
+      ),
+      WalletPlatform.google => (
+        'assets/wallet/add_to_google_wallet.png',
+        'Add to Google Wallet',
+      ),
     };
 
     return WmPressable(

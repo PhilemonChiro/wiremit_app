@@ -1,30 +1,42 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-
+import 'package:wiremit_app/features/dashboard/controllers/dashboard_controller.dart';
+import 'package:wiremit_app/features/dashboard/models/dashboard_repository.dart';
 import 'package:wiremit_app/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const WiremitApp());
+  TestWidgetsFlutterBinding.ensureInitialized();
+  final repo = DataRepository(delay: Duration.zero);
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+  test('loads the seeded dashboard from bundled JSON', () async {
+    final data = await repo.load();
+    expect(data.firstName, 'Rudo');
+    expect(data.balanceMinor, 124050);
+    expect(data.card.pan, endsWith('4417'));
+    expect(data.activity, hasLength(1000));
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+  test('fail switch surfaces an error', () async {
+    DataRepository.fail = true;
+    addTearDown(() => DataRepository.fail = false);
+    expect(repo.load(), throwsException);
+  });
+
+  testWidgets('dashboard shows the customer once data loads', (tester) async {
+    tester.view.physicalSize = const Size(1170, 2532); // iPhone 15
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+
+    final data = (await tester.runAsync(repo.load))!;
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [dataProvider.overrideWith((ref) => data)],
+        child: const WiremitApp(),
+      ),
+    );
     await tester.pump();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('Rudo'), findsOneWidget);
   });
 }

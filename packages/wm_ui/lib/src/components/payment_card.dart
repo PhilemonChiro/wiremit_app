@@ -1,5 +1,3 @@
-import 'dart:ui' show FontFeature;
-
 import 'package:flutter/widgets.dart';
 
 import '../tokens/tokens.dart';
@@ -232,7 +230,7 @@ class BlankCard extends StatelessWidget {
             clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
               color: colors.cardFace,
-              borderRadius:  WmRadius.cardAll,
+              borderRadius: WmRadius.cardAll,
             ),
             child: Stack(
               children: [

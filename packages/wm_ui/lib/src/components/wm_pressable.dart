@@ -10,13 +10,13 @@ class WmPressable extends StatefulWidget {
     required this.onTap,
     required this.builder,
     this.semanticLabel,
-    this.pressedScale = 0.97, 
+    this.pressedScale = 0.97,
   });
 
   final VoidCallback? onTap;
   final Widget Function(bool pressed) builder;
   final String? semanticLabel;
-   final double pressedScale;
+  final double pressedScale;
 
   @override
   State<WmPressable> createState() => _WmPressableState();

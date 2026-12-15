@@ -33,7 +33,7 @@ class PillSwitcher<T> extends StatelessWidget {
       decoration: BoxDecoration(
         color: colors.background,
         borderRadius: WmRadius.pillAll,
-        border: Border.all(color: colors.neutralBg,width: 1.8)
+        border: Border.all(color: colors.neutralBg, width: 1.8),
       ),
       child: Stack(
         children: [

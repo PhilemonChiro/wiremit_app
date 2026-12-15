@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import  '../tokens/tokens.dart';
+
+import '../tokens/tokens.dart';
 
 /// Builds Material ThemeData from the Wiremit tokens.
 /// The app only ever calls WmTheme.light() / WmTheme.dark().
@@ -8,7 +9,6 @@ abstract final class WmTheme {
   static ThemeData dark() => _build(WmColors.dark, Brightness.dark);
 
   static ThemeData _build(WmColors colors, Brightness brightness) {
-
     final scheme = ColorScheme(
       brightness: brightness,
       primary: colors.primary,
@@ -43,14 +43,20 @@ abstract final class WmTheme {
       scaffoldBackgroundColor: colors.background,
       extensions: [colors],
       materialTapTargetSize: MaterialTapTargetSize.padded, // 48 x 48 minimum
-      dividerTheme: DividerThemeData(color: colors.border, thickness: 1, space: 1),
+      dividerTheme: DividerThemeData(
+        color: colors.border,
+        thickness: 1,
+        space: 1,
+      ),
       appBarTheme: AppBarTheme(
         backgroundColor: colors.background,
         foregroundColor: colors.textPrimary,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
-        titleTextStyle: WmTypography.heading.copyWith(color: colors.textPrimary),
+        titleTextStyle: WmTypography.heading.copyWith(
+          color: colors.textPrimary,
+        ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,

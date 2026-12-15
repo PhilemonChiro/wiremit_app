@@ -8,7 +8,7 @@ class AppModel {
     this.mainNavPageIndex,
     this.cardFrozen,
     this.contactlessPayments,
-    this.onlinePayments
+    this.onlinePayments,
   );
 
   final WalletStatus walletStatus;

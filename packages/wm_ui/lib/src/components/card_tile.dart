@@ -1,10 +1,5 @@
-import 'dart:ui' show FontFeature;
-
 import 'package:flutter/cupertino.dart';
 import 'package:wm_ui/wm_ui.dart';
-
-import '../tokens/tokens.dart';
-import 'wm_pressable.dart';
 
 /// Wallet-style card row: mini card art, name, last four, status, chevron.
 class CardTile extends StatelessWidget {
@@ -30,14 +25,14 @@ class CardTile extends StatelessWidget {
       onTap: onTap,
       builder: (_) => Container(
         padding: const EdgeInsets.all(WmSpacing.md),
-        height: 70,
+        constraints: const BoxConstraints(minHeight: 70),
         decoration: BoxDecoration(
           color: colors.neutralBg,
           borderRadius: WmRadius.cardAll,
         ),
         child: Row(
           children: [
-          ?leading,
+            if (leading != null) SizedBox(width: 56, child: leading),
             const SizedBox(width: WmSpacing.lg),
             Expanded(
               child: Column(
@@ -46,6 +41,8 @@ class CardTile extends StatelessWidget {
                 children: [
                   Text(
                     title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: WmTypography.body.copyWith(
                       color: colors.textPrimary,
                       fontWeight: FontWeight.w500,
@@ -53,6 +50,8 @@ class CardTile extends StatelessWidget {
                   ),
                   Text(
                     subTitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: WmTypography.caption.copyWith(
                       color: colors.textSecondary,
                       fontFeatures: const [FontFeature.tabularFigures()],

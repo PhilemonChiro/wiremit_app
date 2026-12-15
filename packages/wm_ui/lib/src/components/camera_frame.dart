@@ -15,8 +15,8 @@ class CameraFrame extends StatelessWidget {
     this.status = CameraFrameStatus.idle,
     this.aspectRatio = 85.6 / 53.98,
     this.placeholderLabel = 'Camera preview',
-  })  : _face = false,
-        progress = 0;
+  }) : _face = false,
+       progress = 0;
 
   /// Oval with a progress ring (0–1) for liveness checks.
   const CameraFrame.face({
@@ -25,8 +25,8 @@ class CameraFrame extends StatelessWidget {
     this.status = CameraFrameStatus.idle,
     this.progress = 0,
     this.placeholderLabel = 'Front camera',
-  })  : _face = true,
-        aspectRatio = 3 / 4;
+  }) : _face = true,
+       aspectRatio = 3 / 4;
 
   final Widget? preview;
   final CameraFrameStatus status;
@@ -40,7 +40,8 @@ class CameraFrame extends StatelessWidget {
     final colors = context.wmColors;
     final duration = WmMotion.of(context);
 
-    final content = preview ??
+    final content =
+        preview ??
         ColoredBox(
           color: colors.neutralBg,
           child: Center(
@@ -111,7 +112,12 @@ class _CornersPainter extends CustomPainter {
     const r = WmRadius.input;
 
     // (x direction, y direction) for each corner: TL, TR, BL, BR.
-    for (final (sx, sy) in const [(1.0, 1.0), (-1.0, 1.0), (1.0, -1.0), (-1.0, -1.0)]) {
+    for (final (sx, sy) in const [
+      (1.0, 1.0),
+      (-1.0, 1.0),
+      (1.0, -1.0),
+      (-1.0, -1.0),
+    ]) {
       final x = sx > 0 ? inset : size.width - inset;
       final y = sy > 0 ? inset : size.height - inset;
       final path = Path()
@@ -128,7 +134,11 @@ class _CornersPainter extends CustomPainter {
 }
 
 class _RingPainter extends CustomPainter {
-  _RingPainter({required this.progress, required this.color, required this.track});
+  _RingPainter({
+    required this.progress,
+    required this.color,
+    required this.track,
+  });
 
   final double progress;
   final Color color;
@@ -145,7 +155,13 @@ class _RingPainter extends CustomPainter {
 
     canvas.drawOval(rect, paint..color = track);
     if (progress > 0) {
-      canvas.drawArc(rect, -math.pi / 2, 2 * math.pi * progress, false, paint..color = color);
+      canvas.drawArc(
+        rect,
+        -math.pi / 2,
+        2 * math.pi * progress,
+        false,
+        paint..color = color,
+      );
     }
   }
 

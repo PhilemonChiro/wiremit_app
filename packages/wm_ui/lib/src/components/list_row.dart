@@ -39,12 +39,19 @@ class ListRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                if(title != null)
-                Text(title!, style: WmTypography.body.copyWith(color: colors.textPrimary)),
+                if (title != null)
+                  Text(
+                    title!,
+                    style: WmTypography.body.copyWith(
+                      color: colors.textPrimary,
+                    ),
+                  ),
                 if (subtitle != null)
                   Text(
                     subtitle!,
-                    style: WmTypography.caption.copyWith(color: colors.textSecondary),
+                    style: WmTypography.caption.copyWith(
+                      color: colors.textSecondary,
+                    ),
                   ),
               ],
             ),

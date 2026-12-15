@@ -19,10 +19,14 @@ class Skeleton extends StatefulWidget {
 
 class _SkeletonState extends State<Skeleton>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _controller =
-      AnimationController(vsync: this, duration: WmMotion.pulse);
-  late final Animation<double> _opacity = Tween(begin: 1.0, end: 0.45)
-      .animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: WmMotion.pulse,
+  );
+  late final Animation<double> _opacity = Tween(
+    begin: 1.0,
+    end: 0.45,
+  ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
 
   @override
   void didChangeDependencies() {
@@ -64,9 +68,9 @@ class SkeletonBox extends StatelessWidget {
   });
 
   const SkeletonBox.circle(double size, {super.key})
-      : width = size,
-        height = size,
-        radius = size / 2;
+    : width = size,
+      height = size,
+      radius = size / 2;
 
   final double? width;
   final double height;

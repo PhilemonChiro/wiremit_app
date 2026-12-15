@@ -19,7 +19,10 @@ class SectionHeader extends StatelessWidget {
         Expanded(
           child: Semantics(
             header: true,
-            child: Text(title, style: WmTypography.heading.copyWith(color: colors.textPrimary)),
+            child: Text(
+              title,
+              style: WmTypography.heading.copyWith(color: colors.textPrimary),
+            ),
           ),
         ),
         if (actionLabel != null)

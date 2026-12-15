@@ -17,7 +17,10 @@ class Avatar extends StatelessWidget {
         width: size,
         height: size,
         alignment: Alignment.center,
-        decoration: BoxDecoration(color: colors.neutralBg, shape: BoxShape.circle),
+        decoration: BoxDecoration(
+          color: colors.neutralBg,
+          shape: BoxShape.circle,
+        ),
         child: Text(
           initials,
           textScaler: TextScaler.noScaling,

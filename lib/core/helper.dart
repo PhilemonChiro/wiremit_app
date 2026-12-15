@@ -12,18 +12,31 @@ String formatCents(int cents) {
   return '$wholeWithCommas.${parts[1]}';
 }
 
-String formatTime(DateTime time){
+String formatTime(DateTime time) {
   final now = DateTime.now();
-  final bool isToday = time.year == now.year && time.month == now.month && time.day == now.day;
-  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  return '${isToday ? 'Today,  ':'${time.day} ${months[time.month-1]} ${time.year},  '}${time.hour}:${time.minute}';
+  final bool isToday =
+      time.year == now.year && time.month == now.month && time.day == now.day;
+  const months = [
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
+  ];
+  return '${isToday ? 'Today,  ' : '${time.day} ${months[time.month - 1]} ${time.year},  '}${time.hour}:${time.minute}';
 }
 
-WmStatus toWmStatus(ActivityStatus status){
-return  switch (status) {
-     .completed => .success,
-     .failed => .error,
-     .pending => .warning,
-     _ => .neutral
+WmStatus toWmStatus(ActivityStatus status) {
+  return switch (status) {
+    .completed => .success,
+    .failed => .error,
+    .pending => .warning,
   };
 }

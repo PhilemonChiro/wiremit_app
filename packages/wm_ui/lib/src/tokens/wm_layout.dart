@@ -12,7 +12,9 @@ abstract final class WmSpacing {
   /// Horizontal padding for every screen.
   static const double screen = 20;
 
-  static const EdgeInsets screenInsets =  EdgeInsets.symmetric(horizontal: screen);
+  static const EdgeInsets screenInsets = EdgeInsets.symmetric(
+    horizontal: screen,
+  );
 }
 
 /// Corner radii. Inputs 8, cards 12, buttons and chips are pills.

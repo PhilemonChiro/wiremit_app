@@ -11,7 +11,7 @@ enum ActivityType {
     return switch (value) {
       'transfer_sent' => ActivityType.transferSent,
       'card_payment' => ActivityType.cardPayment,
-      'topup' => ActivityType.topUp,
+      'top_up' => ActivityType.topUp,
       'refund' => ActivityType.refund,
       _ => ActivityType.transferSent, // safe fallback
     };
@@ -49,7 +49,7 @@ class Dashboard {
     this.activity,
   );
 
-  final String firstName, lastName,mobileNumber, currency;
+  final String firstName, lastName, mobileNumber, currency;
   final int balanceMinor;
   final CardInfo card;
   final IdentityStatus identityStatus;
@@ -75,8 +75,8 @@ extension type DashboardDto(Map<String, dynamic> json) {
         WalletStatus.fromJson(card['walletStatus']),
         card['eligibleForWallet'],
         card['frozen'],
-        card['contactlessPayments'], 
-        card['onlinePayments']
+        card['contactlessPayments'],
+        card['onlinePayments'],
       ),
       IdentityStatus.fromJson(json['identity']['status']),
       [
@@ -93,4 +93,3 @@ extension type DashboardDto(Map<String, dynamic> json) {
     );
   }
 }
-

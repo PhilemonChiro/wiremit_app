@@ -24,10 +24,14 @@ class WmButton extends StatelessWidget {
     this.active = true,
   }) : variant = WmButtonVariant.secondary;
 
-  const WmButton.text(this.label, {super.key,  this.active = true, required this.onPressed})
-    : variant = WmButtonVariant.text,
-      loading = false,
-      loadingLabel = null;
+  const WmButton.text(
+    this.label, {
+    super.key,
+    this.active = true,
+    required this.onPressed,
+  }) : variant = WmButtonVariant.text,
+       loading = false,
+       loadingLabel = null;
 
   final String label;
   final VoidCallback? onPressed;

@@ -1,4 +1,3 @@
-
 enum WalletStatus {
   notAdded,
   added;
@@ -12,8 +11,7 @@ enum WalletStatus {
   }
 }
 
-
-class CardInfo{
+class CardInfo {
   const CardInfo(
     this.name,
     this.network,
@@ -25,13 +23,14 @@ class CardInfo{
     this.eligibleForWallet,
     this.frozen,
     this.contactlessPayments,
-    this.onlinePayments
+    this.onlinePayments,
   );
 
   final String name, network, holderName, expiry, pan, cvv;
   final WalletStatus walletStatus;
   final bool eligibleForWallet, frozen, contactlessPayments, onlinePayments;
 
-  String shortLastFour() => '•••• ${pan.substring(pan.length-4, pan.length)}';
-  String longLastFour() => '•••• •••• •••• ${pan.substring(pan.length-4, pan.length)}';
+  String shortLastFour() => '•••• ${pan.substring(pan.length - 4, pan.length)}';
+  String longLastFour() =>
+      '•••• •••• •••• ${pan.substring(pan.length - 4, pan.length)}';
 }

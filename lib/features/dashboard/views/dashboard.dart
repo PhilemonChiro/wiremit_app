@@ -1,10 +1,7 @@
-import 'dart:ffi';
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wiremit_app/core/helper.dart';
-import 'package:wiremit_app/core/models/identity_model.dart';
 import 'package:wiremit_app/core/views/error.dart';
 import 'package:wiremit_app/core/views/loading.dart';
 import 'package:wiremit_app/features/card_details/views/card_details.dart';
@@ -33,7 +30,6 @@ class _State extends ConsumerState<Dashboard> {
         error: (_, _) => null,
         loading: () => null,
         data: (data) {
-        
           return AppBar(
             // backgroundColor: Theme.of(context).colorScheme.inversePrimary,
             title: Column(
@@ -43,10 +39,13 @@ class _State extends ConsumerState<Dashboard> {
                 Text(data.firstName),
               ],
             ),
-            leading: Avatar(
-              '${data.firstName[0]}${data.lastName[0]}',
-            ),
-            actions: [Icon(CupertinoIcons.square_arrow_right)],
+            leading: Avatar('${data.firstName[0]}${data.lastName[0]}'),
+            actions: [
+              IconButton(
+                icon: Icon(CupertinoIcons.square_arrow_right),
+                onPressed: () {},
+              ),
+            ],
             leadingWidth: 40,
           );
         },
@@ -94,7 +93,7 @@ class _State extends ConsumerState<Dashboard> {
                   ],
                 ),
               ),
-            if(appprovider.identityStatus == .notStarted)
+              if (appprovider.identityStatus == .notStarted)
                 WmBanner(
                   icon: CupertinoIcons.person_crop_circle_badge_checkmark,
                   message: 'Verify your identity to unlock your card',
@@ -108,28 +107,27 @@ class _State extends ConsumerState<Dashboard> {
                     );
                   },
                 ),
-              SectionHeader(
-                'Your card',
-                actionLabel: 'Manage',
-              ),
-             
+              SectionHeader('Your card', actionLabel: 'Manage'),
+
               CardTile(
                 title: data.card.name,
                 subTitle: data.card.shortLastFour(),
                 leading: BlankCard(),
-                trailing: appprovider.walletStatus == .notAdded ? StatusChip(
-                  'Not in wallet',
-                  status: WmStatus.neutral,
-                  withBorder: true,
-                  withIcon: false,
-                ) : null,
+                trailing: appprovider.walletStatus == .notAdded
+                    ? StatusChip(
+                        'Not in wallet',
+                        status: WmStatus.neutral,
+                        withBorder: true,
+                        withIcon: false,
+                      )
+                    : null,
                 onTap: () {
-                   Navigator.push(
-                      context,
-                      MaterialPageRoute<void>(
-                        builder: (BuildContext context) => const CardDetails(),
-                      ),
-                    );
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute<void>(
+                      builder: (BuildContext context) => const CardDetails(),
+                    ),
+                  );
                 },
               ),
               SectionHeader(

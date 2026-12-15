@@ -98,19 +98,19 @@ class WmCheckbox extends StatelessWidget {
                       ),
                     ),
                   ),
-                     if (linkLabel != null)
-          WmPressable(
-            onTap: onLinkTap,
-            builder: (_) => Text(
-              linkLabel!,
-              style: WmTypography.caption.copyWith(
-                color: colors.textPrimary,
-                fontWeight: FontWeight.w700,
-                decoration: TextDecoration.underline,
-                decorationColor: colors.textPrimary,
-              ),
-            ),
-          ),
+                  if (linkLabel != null)
+                    WmPressable(
+                      onTap: onLinkTap,
+                      builder: (_) => Text(
+                        linkLabel!,
+                        style: WmTypography.caption.copyWith(
+                          color: colors.textPrimary,
+                          fontWeight: FontWeight.w700,
+                          decoration: TextDecoration.underline,
+                          decorationColor: colors.textPrimary,
+                        ),
+                      ),
+                    ),
                 ],
               ),
             ),

@@ -61,36 +61,51 @@ class _CardDetailsState extends ConsumerState<CardDetails> {
                   ],
                 ),
                 if (appprovider.walletStatus == .notAdded)
-                  WalletButton(onPressed: () {
-                    Navigator.push(context,   MaterialPageRoute<void>(
-                  builder: (BuildContext context) => const Wallet(),
-                ));
-                  }),
+                  WalletButton(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute<void>(
+                          builder: (BuildContext context) => const Wallet(),
+                        ),
+                      );
+                    },
+                  ),
                 Column(
                   children: [
-                    ListRow(  leading: Text('CARD', style: WmTypography.heading.copyWith(
-                      fontWeight: .w700, color: colors.textSecondary
-                    ),),),
+                    ListRow(
+                      leading: Text(
+                        'CARD',
+                        style: WmTypography.heading.copyWith(
+                          fontWeight: .w700,
+                          color: colors.textSecondary,
+                        ),
+                      ),
+                    ),
                     ListRow(
                       leading: Text('Status'),
                       trailing: StatusChip(
-                          appprovider.cardFrozen ? 'Inactive' : 'Active',
-                         status: .neutral ,
-                         withIcon: false,
-                        ),
+                        appprovider.cardFrozen ? 'Inactive' : 'Active',
+                        status: .neutral,
+                        withIcon: false,
+                      ),
                     ),
                     ListRow(
                       leading: Text('Contactless payments'),
                       trailing: Switch(
                         value: appprovider.contactlessPayments,
-                       onChanged: (state) => ref.read(appProvider.notifier).setState(contactlessPayments: state),
+                        onChanged: (state) => ref
+                            .read(appProvider.notifier)
+                            .setState(contactlessPayments: state),
                       ),
                     ),
-                     ListRow(
+                    ListRow(
                       leading: Text('Online payments'),
                       trailing: Switch(
                         value: appprovider.onlinePayments,
-                      onChanged: (state) => ref.read(appProvider.notifier).setState(onlinePayments: state),
+                        onChanged: (state) => ref
+                            .read(appProvider.notifier)
+                            .setState(onlinePayments: state),
                       ),
                     ),
                   ],

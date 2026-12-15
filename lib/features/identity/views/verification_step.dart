@@ -2,7 +2,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wiremit_app/features/identity/controllers/identity_controlller.dart';
-import 'package:wiremit_app/features/identity/views/liveness_step.dart';
 import 'package:wm_ui/wm_ui.dart';
 
 import '../models/identity_model.dart';
@@ -78,9 +77,7 @@ class _VerifyStepState extends ConsumerState<VerificationStep> {
 
             WmPressable(
               onTap: () {
-                 ref.read(
-                  stepNavProvider.notifier
-                 ).setIndex(2);
+                ref.read(stepNavProvider.notifier).setIndex(2);
               },
               builder: (_) => Stack(
                 alignment: .center,
@@ -108,7 +105,10 @@ class _VerifyStepState extends ConsumerState<VerificationStep> {
                 ],
               ),
             ),
-            Icon(CupertinoIcons.camera_rotate),
+            IconButton(
+              icon: Icon(CupertinoIcons.camera_rotate),
+              onPressed: () {},
+            ),
           ],
         ),
 

@@ -22,7 +22,7 @@ class WmColors extends ThemeExtension<WmColors> {
     required this.neutralBg,
     required this.cardFace,
     required this.onCardFace,
-    required this.transparent
+    required this.transparent,
   });
 
   // Brand / actions
@@ -37,7 +37,7 @@ class WmColors extends ThemeExtension<WmColors> {
   // Text and lines
   final Color textPrimary;
   final Color textSecondary;
-  final Color border; 
+  final Color border;
   final Color divider;
 
   // Status (text/icon colour)
@@ -49,7 +49,7 @@ class WmColors extends ThemeExtension<WmColors> {
   final Color successBg;
   final Color warningBg;
   final Color errorBg;
-  final Color neutralBg; 
+  final Color neutralBg;
 
   // Card artwork
   final Color cardFace;
@@ -75,7 +75,7 @@ class WmColors extends ThemeExtension<WmColors> {
     neutralBg: Color(0xFFDFDFDF),
     cardFace: Color(0xFF0B3D2A),
     onCardFace: Color(0xFFF2F2F5),
-    transparent: Color(0x00000000)
+    transparent: Color(0x00000000),
   );
 
   static const dark = WmColors(
@@ -97,7 +97,7 @@ class WmColors extends ThemeExtension<WmColors> {
     neutralBg: Color(0xFF2C2C2E),
     cardFace: Color(0xFF1F6B40),
     onCardFace: Color(0xFFF2F2F5),
-    transparent: Color(0x00000000)
+    transparent: Color(0x00000000),
   );
 
   @override
@@ -120,7 +120,7 @@ class WmColors extends ThemeExtension<WmColors> {
     Color? neutralBg,
     Color? cardFace,
     Color? onCardFace,
-    Color? transparent
+    Color? transparent,
   }) {
     return WmColors(
       primary: primary ?? this.primary,
@@ -141,7 +141,7 @@ class WmColors extends ThemeExtension<WmColors> {
       neutralBg: neutralBg ?? this.neutralBg,
       cardFace: cardFace ?? this.cardFace,
       onCardFace: onCardFace ?? this.onCardFace,
-      transparent: transparent ?? this.transparent
+      transparent: transparent ?? this.transparent,
     );
   }
 
@@ -168,7 +168,7 @@ class WmColors extends ThemeExtension<WmColors> {
       neutralBg: l(neutralBg, other.neutralBg),
       cardFace: l(cardFace, other.cardFace),
       onCardFace: l(onCardFace, other.onCardFace),
-      transparent: l(transparent, other.transparent)
+      transparent: l(transparent, other.transparent),
     );
   }
 }

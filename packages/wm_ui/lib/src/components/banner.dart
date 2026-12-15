@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 
 import '../tokens/tokens.dart';
 import 'wm_pressable.dart';
@@ -26,7 +25,7 @@ class WmBanner extends StatelessWidget {
       decoration: BoxDecoration(
         color: colors.background,
         borderRadius: WmRadius.cardAll,
-        border: DashedBorder(color: colors.divider)
+        border: DashedBorder(color: colors.divider),
         //Border.all(color: colors.divider, style: BorderStyle()),
       ),
       child: Row(
@@ -34,7 +33,10 @@ class WmBanner extends StatelessWidget {
           Icon(icon, size: WmSizes.icon, color: colors.textSecondary),
           const SizedBox(width: WmSpacing.md),
           Expanded(
-            child: Text(message, style: WmTypography.body.copyWith(color: colors.textPrimary)),
+            child: Text(
+              message,
+              style: WmTypography.body.copyWith(color: colors.textPrimary),
+            ),
           ),
           if (actionLabel != null) ...[
             const SizedBox(width: WmSpacing.md),

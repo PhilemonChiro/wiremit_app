@@ -67,6 +67,7 @@ class _ReviewStepState extends ConsumerState<ReviewStep> {
           ),
           onTap: () {},
         ),
+        SizedBox(height: WmSpacing.md),
         WmCheckbox(
           value: consentConfirmed,
           onChanged: (state) {
@@ -98,7 +99,7 @@ class _ReviewStepState extends ConsumerState<ReviewStep> {
         ),
         Spacer(),
 
-        WmButton('Submit', onPressed: () {}),
+        WmButton('Submit', onPressed: () {}, active: consentConfirmed),
       ],
     );
   }

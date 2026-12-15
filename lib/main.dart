@@ -17,20 +17,27 @@ void main() {
 class AppNotifier extends Notifier<AppModel> {
   @override
   AppModel build() {
-      ref.listen(dataProvider, (previous, next) {
+    ref.listen(dataProvider, (previous, next) {
       final data = next.value;
       if (data == null || previous?.value != null) return;
       state = AppModel(
         data.card.walletStatus,
         data.identityStatus,
-        state.mainNavPageIndex,  
+        state.mainNavPageIndex,
         data.card.frozen,
         data.card.contactlessPayments,
         data.card.onlinePayments,
       );
     });
-    
-    return AppModel(WalletStatus.notAdded, IdentityStatus.notStarted, 0,false,true,true);
+
+    return AppModel(
+      WalletStatus.notAdded,
+      IdentityStatus.notStarted,
+      0,
+      false,
+      true,
+      true,
+    );
   }
 
   void setState({
@@ -39,7 +46,7 @@ class AppNotifier extends Notifier<AppModel> {
     int? mainNavPageIndex,
     bool? cardFrozen,
     bool? contactlessPayments,
-    bool? onlinePayments
+    bool? onlinePayments,
   }) {
     state = AppModel(
       walletStatus ?? state.walletStatus,
@@ -47,7 +54,7 @@ class AppNotifier extends Notifier<AppModel> {
       mainNavPageIndex ?? state.mainNavPageIndex,
       cardFrozen ?? state.cardFrozen,
       contactlessPayments ?? state.contactlessPayments,
-      onlinePayments ?? state.onlinePayments
+      onlinePayments ?? state.onlinePayments,
     );
   }
 }
@@ -84,7 +91,7 @@ class NavigationContainer extends ConsumerWidget {
     final colors = context.wmColors;
     return Scaffold(
       body: Padding(
-        padding:  EdgeInsets.symmetric(horizontal: WmSpacing.screen),
+        padding: EdgeInsets.symmetric(horizontal: WmSpacing.screen),
         child: IndexedStack(index: currentIndex, children: _pages),
       ),
       bottomNavigationBar: Container(
