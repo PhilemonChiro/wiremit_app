@@ -120,7 +120,11 @@ class _State extends ConsumerState<Dashboard> {
                         withBorder: true,
                         withIcon: false,
                       )
-                    : null,
+                    : StatusChip(
+                        'In $walletName',
+                        status: WmStatus.success,
+                        icon: CupertinoIcons.checkmark_alt,
+                      ),
                 onTap: () {
                   Navigator.push(
                     context,

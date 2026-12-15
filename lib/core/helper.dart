@@ -40,3 +40,7 @@ WmStatus toWmStatus(ActivityStatus status) {
     .pending => .warning,
   };
 }
+
+String get walletName => WalletButton.current == WalletPlatform.apple
+    ? 'Apple Wallet'
+    : 'Google Wallet';

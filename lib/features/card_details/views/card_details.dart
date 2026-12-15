@@ -7,6 +7,7 @@ import 'package:wiremit_app/features/dashboard/controllers/dashboard_controller.
 import 'package:wiremit_app/features/wallet/views/wallet.dart';
 import 'package:wiremit_app/main.dart';
 import 'package:wm_ui/wm_ui.dart';
+import 'package:wiremit_app/core/helper.dart';
 
 class CardDetails extends ConsumerStatefulWidget {
   const CardDetails({super.key});
@@ -70,6 +71,12 @@ class _CardDetailsState extends ConsumerState<CardDetails> {
                         ),
                       );
                     },
+                  )
+                else
+                  StatusChip(
+                    'In $walletName',
+                    status: .success,
+                    icon: CupertinoIcons.checkmark_alt,
                   ),
                 Column(
                   children: [
