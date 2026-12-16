@@ -6,6 +6,7 @@ I logged the first two on 12 Dec, then fell behind. I filled in the rest on 16 D
 - Tokens live in packages/wm_ui/lib/src/tokens, one file per kind, exported via tokens.dart.
 - Colours use a ThemeExtension (WmColors) because ColorScheme has no options for success/warning or chip backgrounds.
 - Poppins is bundled inside wm_ui, so the components look the same wherever they are used.
+- Green because it is Wiremit's own colour. The bright green in the logo is too light for white button text (about 2.7:1), so I went darker to reach 5.4:1. Dark mode uses a brighter green with dark text instead.
 
 **13 Dec**
 - Used the official Apple and Google wallet button images instead of drawing my own.
@@ -31,3 +32,4 @@ I logged the first two on 12 Dec, then fell behind. I filled in the rest on 16 D
 - The golden test covers the status chip, because it uses every status colour in both themes.
 - The golden test failed on CI but passed on my Mac. Linux draws the chips 2.64% differently, so I raised the limit from 1% to 3%. A changed chip background is still caught.
 - Tested at 200% text on a 360 wide screen and several rows ran off the edge. They now wrap or scroll. The card face stops at 130% so it keeps the shape of a real card.
+- The wireframe has a plain grey balance card. In the app it looked disabled, even though it is the most important thing on the screen. I tried plain green, but it looked flat. So I added fine lines like the ones on a banknote.
