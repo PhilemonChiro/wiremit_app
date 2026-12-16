@@ -65,8 +65,11 @@ class _State extends ConsumerState<Dashboard> {
             leading: Avatar('${data.firstName[0]}${data.lastName[0]}'),
             actions: [
               IconButton(
-                icon: Icon(CupertinoIcons.square_arrow_right),
-                onPressed: () {},
+                tooltip: 'Notifications',
+                icon: const Icon(CupertinoIcons.bell),
+                onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('You have no notifications')),
+                ),
               ),
             ],
             leadingWidth: 40,
