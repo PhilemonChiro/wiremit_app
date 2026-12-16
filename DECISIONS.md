@@ -1,2 +1,31 @@
-- Tokens live in packages/wm_ui/lib/src/tokens, one file per kind, exported via tokens.dart
-- Colours use a ThemeExtension (WmColors) because ColorScheme has no options for success/warning or chip backgrounds
+# Decisions
+
+I logged the first two on 12 Dec, then fell behind. I filled in the rest on 16 Dec, using my commit history for the dates.
+
+**12 Dec**
+- Tokens live in packages/wm_ui/lib/src/tokens, one file per kind, exported via tokens.dart.
+- Colours use a ThemeExtension (WmColors) because ColorScheme has no options for success/warning or chip backgrounds.
+- Poppins is bundled inside wm_ui, so the components look the same wherever they are used.
+
+**13 Dec**
+- Used the official Apple and Google wallet button images instead of drawing my own.
+- Riverpod for state. Pages watch a provider, the logic stays in the controllers.
+- Chip and skeleton colours were too faint on light mode, made them stronger.
+- Moved the components off the dashboard into their own gallery page.
+
+**14 Dec**
+- Wallet and identity status live in one app state, so flows A and B update the dashboard directly.
+- Built all the identity screens first with no logic, then wired them up after.
+- The dashboard shows only the 5 latest items. It is for a quick look, See all has the rest.
+
+**15 Dec**
+- Liveness picks 4 of the 5 checks in a random order for near real life simulation.
+- With no camera, the flow shows a placeholder so it still works on a simulator.
+
+**16 Dec**
+- A failed refresh keeps the old data. Swapping someone's balance for an error page would only worry them.
+- The balance starts hidden until the saved choice is read, so it never flashes.
+- Dropped IndexedStack. It built all four tabs at startup, now only the open one is built.
+- Turned off Riverpod's automatic retry. The customer decides with "Try again".
+- The theme follows the phone until the customer picks light or dark, then it remembers.
+- The golden test covers the status chip, because it uses every status colour in both themes.

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:wm_ui/wm_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:wiremit_app/features/dashboard/views/debug_fail_switch.dart';
+import 'package:wiremit_app/core/views/theme_switcher.dart';
 
 enum DocumentType { passport, nationalId, licence }
 
@@ -22,7 +23,7 @@ class _GalleryState extends State<Gallery> {
     return Scaffold(
       appBar: AppBar(
         // backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: Text('Dashboard'),
+        title: Text('Profile'),
       ),
       body: Center(
         child: SingleChildScrollView(
@@ -30,6 +31,7 @@ class _GalleryState extends State<Gallery> {
             mainAxisAlignment: .center,
             spacing: WmSpacing.lg,
             children: [
+              const ThemeSwitcher(),
               if (kDebugMode) const DebugFailSwitch(),
               WmButton('Transfer', onPressed: () {}),
               StatusChip('Error', status: WmStatus.error),

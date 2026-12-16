@@ -86,52 +86,53 @@ class _State extends ConsumerState<Dashboard> {
               spacing: WmSpacing.md,
               children: [
                 SizedBox(height: WmSpacing.sm),
-                Container(
-                  decoration: BoxDecoration(
-                    color: colors.neutralBg,
-                    borderRadius: WmRadius.cardAll,
-                  ),
-                  width: double.infinity,
-                  padding: EdgeInsets.all(WmSpacing.lg),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: WmSpacing.md,
-                    children: [
-                      Row(
-                        mainAxisAlignment: .spaceBetween,
-                        children: [
-                          Text(
-                            'Available balance',
-                            style: WmTypography.caption.copyWith(
-                              color: colors.textSecondary,
+                CardPattern(
+                  child: Padding(
+                    padding: const EdgeInsets.all(WmSpacing.lg),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: WmSpacing.md,
+                      children: [
+                        Row(
+                          mainAxisAlignment: .spaceBetween,
+                          children: [
+                            Text(
+                              'Available balance',
+                              style: WmTypography.caption.copyWith(
+                                color: colors.onCardFace,
+                              ),
                             ),
-                          ),
-                          IconButton(
-                            tooltip: hideBalance
-                                ? 'Show balance'
-                                : 'Hide balance',
-                            icon: Icon(
-                              hideBalance
-                                  ? CupertinoIcons.eye
-                                  : CupertinoIcons.eye_slash,
+                            IconButton(
+                              tooltip: hideBalance
+                                  ? 'Show balance'
+                                  : 'Hide balance',
+                              icon: Icon(
+                                hideBalance
+                                    ? CupertinoIcons.eye
+                                    : CupertinoIcons.eye_slash,
+                              ),
+                              color: colors.onCardFace,
+                              padding: EdgeInsets.zero,
+                              alignment: Alignment.centerRight,
+                              onPressed: ref
+                                  .read(hideBalanceProvider.notifier)
+                                  .toggle,
                             ),
-                            onPressed: ref
-                                .read(hideBalanceProvider.notifier)
-                                .toggle,
-                          ),
-                        ],
-                      ),
-                      AmountDisplay(
-                        '${data.currency} ${formatCents(data.balanceMinor)}',
-                        hidden: hideBalance,
-                      ),
-                      Text(
-                        'Updated just now',
-                        style: WmTypography.caption.copyWith(
-                          color: colors.textSecondary,
+                          ],
                         ),
-                      ),
-                    ],
+                        AmountDisplay(
+                          '${data.currency} ${formatCents(data.balanceMinor)}',
+                          hidden: hideBalance,
+                          color: colors.onCardFace,
+                        ),
+                        Text(
+                          'Updated just now',
+                          style: WmTypography.caption.copyWith(
+                            color: colors.onCardFace,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
                 if (appprovider.identityStatus == .notStarted)
@@ -200,34 +201,6 @@ class _State extends ConsumerState<Dashboard> {
                 ),
                 if (data.activity.isEmpty) const Text('No activity yet'),
                 for (final item in data.activity.take(5)) ActivityTile(item),
-                for (final item in data.activity.take(5))
-                  Column(
-                    mainAxisSize: .min,
-                    spacing: WmSpacing.sm,
-                    children: [
-                      ListRow(
-                        leading: Avatar(item.title[0]),
-                        title: item.title,
-                        subtitle: formatTime(item.createdAt),
-                        trailing: Column(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            AmountDisplay(
-                              '${item.currency} ${formatCents(item.ammountMinor)}',
-                              size: AmountSize.small,
-                            ),
-                            SizedBox(height: WmSpacing.xs),
-                            StatusChip(
-                              item.status.name,
-                              status: toWmStatus(item.status),
-                            ),
-                          ],
-                        ),
-                      ),
-                      Container(height: .7, color: colors.neutralBg),
-                    ],
-                  ),
               ],
             ),
           ),

@@ -15,3 +15,4 @@ export 'camera_frame.dart';
 export 'wallet_button.dart';
 export 'wm_pressable.dart';
 export 'wm_checkbox.dart';
+export 'card_pattern.dart';
