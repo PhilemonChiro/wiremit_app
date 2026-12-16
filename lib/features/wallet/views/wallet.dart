@@ -55,6 +55,7 @@ class Wallet extends ConsumerWidget {
             child: ref
                 .watch(dataProvider)
                 .when(
+                  skipError: true,
                   error: (_, _) => const ErrorView(),
                   loading: () => const LoadingView(),
                   data: (data) => AnimatedSwitcher(
@@ -211,7 +212,7 @@ class _ConfirmState extends ConsumerState<_Confirm> {
           loadingLabel: 'Verifying…',
           onPressed: verify,
         ),
-        const SizedBox(height: WmSpacing.sm),
+        const SizedBox(height: WmSpacing.xl),
         WmPressable(
           onTap: () => Navigator.pop(context),
           builder: (_) => Text(
@@ -224,6 +225,7 @@ class _ConfirmState extends ConsumerState<_Confirm> {
             ),
           ),
         ),
+        const SizedBox(height: WmSpacing.lg),
       ],
     );
   }

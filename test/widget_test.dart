@@ -4,9 +4,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:wiremit_app/features/dashboard/controllers/dashboard_controller.dart';
 import 'package:wiremit_app/features/dashboard/models/dashboard_repository.dart';
 import 'package:wiremit_app/main.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  FlutterSecureStorage.setMockInitialValues({});
   final repo = DataRepository(delay: Duration.zero);
 
   test('loads the seeded dashboard from bundled JSON', () async {

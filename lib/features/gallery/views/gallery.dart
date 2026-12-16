@@ -1,6 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:wm_ui/wm_ui.dart';
+import 'package:flutter/foundation.dart';
+import 'package:wiremit_app/features/dashboard/views/debug_fail_switch.dart';
 
 enum DocumentType { passport, nationalId, licence }
 
@@ -28,6 +30,7 @@ class _GalleryState extends State<Gallery> {
             mainAxisAlignment: .center,
             spacing: WmSpacing.lg,
             children: [
+              if (kDebugMode) const DebugFailSwitch(),
               WmButton('Transfer', onPressed: () {}),
               StatusChip('Error', status: WmStatus.error),
               StatusChip('Neutral', status: WmStatus.neutral),

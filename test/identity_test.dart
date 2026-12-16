@@ -11,6 +11,7 @@ import 'package:wiremit_app/features/identity/models/camera_model.dart';
 import 'package:wiremit_app/features/identity/models/liveness_model.dart';
 import 'package:wiremit_app/features/identity/models/photo_store.dart';
 import 'package:wiremit_app/main.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 class _NoCamera extends CameraNotifier {
   _NoCamera(super.lens);
@@ -68,6 +69,7 @@ Future<void> _wait(WidgetTester tester, int seconds) async {
 
 void main() {
   setUpAll(() async {
+    FlutterSecureStorage.setMockInitialValues({});
     final font = FontLoader('packages/wm_ui/Poppins');
     for (final weight in ['Regular', 'Medium', 'SemiBold']) {
       font.addFont(rootBundle.load('packages/wm_ui/fonts/Poppins-$weight.ttf'));

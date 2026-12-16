@@ -8,6 +8,8 @@ import 'package:wiremit_app/features/dashboard/controllers/dashboard_controller.
 import 'package:wiremit_app/features/dashboard/views/dashboard.dart';
 import 'package:wiremit_app/features/gallery/views/gallery.dart';
 import 'package:wm_ui/wm_ui.dart';
+import 'package:wiremit_app/features/card_details/views/card_details.dart';
+import 'package:wiremit_app/features/dashboard/views/activity.dart';
 
 void main() {
   runApp(const ProviderScope(child: WiremitApp()));
@@ -83,17 +85,23 @@ class WiremitApp extends StatelessWidget {
 class NavigationContainer extends ConsumerWidget {
   const NavigationContainer({super.key});
 
-  static const _pages = [Dashboard(), Placeholder(), Placeholder(), Gallery()];
+  static const _pages = [
+    Padding(padding: WmSpacing.screenInsets, child: Dashboard()),
+    CardDetails(),
+    ActivityView(),
+    Padding(padding: WmSpacing.screenInsets, child: Gallery()),
+  ];
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final currentIndex = ref.watch(appProvider).mainNavPageIndex;
     final colors = context.wmColors;
     return Scaffold(
-      body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: WmSpacing.screen),
-        child: IndexedStack(index: currentIndex, children: _pages),
-      ),
+      // body: Padding(
+      //   padding: EdgeInsets.symmetric(horizontal: WmSpacing.screen),
+      //   child: IndexedStack(index: currentIndex, children: _pages),
+      // ),
+      body: _pages[currentIndex],
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
           border: Border(top: BorderSide(color: colors.neutralBg)),

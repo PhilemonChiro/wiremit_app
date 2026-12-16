@@ -30,7 +30,7 @@ String formatTime(DateTime time) {
     'Nov',
     'Dec',
   ];
-  return '${isToday ? 'Today,  ' : '${time.day} ${months[time.month - 1]} ${time.year},  '}${time.hour}:${time.minute}';
+  return '${isToday ? 'Today,  ' : '${time.day} ${months[time.month - 1]} ${time.year},  '}${time.hour}:${'${time.minute}'.padLeft(2, '0')}';
 }
 
 WmStatus toWmStatus(ActivityStatus status) {

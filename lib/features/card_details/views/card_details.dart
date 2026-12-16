@@ -29,11 +29,17 @@ class _CardDetailsState extends ConsumerState<CardDetails> {
     return Scaffold(
       appBar: AppBar(title: Text('Your card', style: WmTypography.title)),
       body: dataprovider.when(
+        skipError: true,
         error: (_, _) => ErrorView(),
         loading: () => LoadingView(),
         data: (data) {
-          return Padding(
-            padding: EdgeInsets.symmetric(horizontal: WmSpacing.screen),
+          return SingleChildScrollView(
+            padding: EdgeInsets.fromLTRB(
+              WmSpacing.screen,
+              0,
+              WmSpacing.screen,
+              WmSpacing.xl + MediaQuery.paddingOf(context).bottom,
+            ),
             child: Column(
               spacing: WmSpacing.lg,
               children: [
