@@ -34,6 +34,16 @@ class _GalleryState extends State<Gallery> {
               const ThemeSwitcher(),
               if (kDebugMode) const DebugFailSwitch(),
               WmButton('Transfer', onPressed: () {}),
+              WmButton.secondary('Secondary', onPressed: () {}),
+              WmButton.text('Text button', onPressed: () {}),
+              const WmButton('Disabled', onPressed: null),
+              WmButton(
+                'Verify',
+                loading: true,
+                loadingLabel: 'Verifying…',
+                onPressed: () {},
+              ),
+              const AmountDisplay('USD 1,240.50'),
               StatusChip('Error', status: WmStatus.error),
               StatusChip('Neutral', status: WmStatus.neutral),
               StatusChip('Success', status: WmStatus.success),
@@ -197,7 +207,15 @@ class _GalleryState extends State<Gallery> {
                 progress: 1,
                 status: CameraFrameStatus.error,
               ),
-
+              CameraFrame.document(
+                preview: null,
+                status: CameraFrameStatus.error,
+              ),
+              CameraFrame.face(
+                preview: null,
+                progress: 1,
+                status: CameraFrameStatus.success,
+              ),
               WalletButton(onPressed: () {}),
               WalletButton(platform: .google, onPressed: () {}),
               Text(

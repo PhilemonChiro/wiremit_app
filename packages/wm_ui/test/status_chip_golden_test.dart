@@ -15,7 +15,7 @@ class _TolerantComparator extends LocalFileComparator {
       imageBytes,
       await getGoldenBytes(golden),
     );
-  if (result.passed || result.diffPercent <= 0.03) return true;
+    if (result.passed || result.diffPercent <= 0.03) return true;
     throw FlutterError(await generateFailureOutput(result, golden, basedir));
   }
 }
