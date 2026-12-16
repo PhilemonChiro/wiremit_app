@@ -14,7 +14,7 @@ I used AI on this project. This is what I used it for and what I changed.
 
 ## Tests
 - Tool: Claude
-- What it did: drafted the golden test on status chip packages/wm_ui/test/status_chip_golden_test.dart
+- What it did: drafted app tests in /test and the the golden test on status chip packages/wm_ui/test/status_chip_golden_test.dart
 - What I changed: adjusted the result difference percent from 0.01 to 0.03 because the test in github CI drew the pixels diffrently from my Macbook (device used for development)
 
 ## Planning and review (Claude)
