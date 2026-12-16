@@ -22,6 +22,7 @@ I logged the first two on 12 Dec, then fell behind. I filled in the rest on 16 D
 **15 Dec**
 - Liveness picks 4 of the 5 checks in a random order for near real life simulation.
 - With no camera, the flow shows a placeholder so it still works on a simulator.
+- The OTP code input is mocked so that any 6 digits pass except 000000. Three wrong codes end the flow, and asking for a new code doesn't reset the tries
 
 **16 Dec**
 - A failed refresh keeps the old data. Swapping someone's balance for an error page would only worry them.

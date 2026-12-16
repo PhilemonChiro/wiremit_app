@@ -107,6 +107,7 @@ Measured in profile mode on an iPhone XS Max (2018), iOS 18.7.9.
 ## Testing
 
 - Tested on: iPhone XS Max, iOS 18.7.9, and the iPhone simulator. I have not tested on Android.
+- The OTP code input is mocked so that any 6 digits pass except 000000. Three wrong codes end the flow, and asking for a new code doesn't reset the tries
 
 ## Assumptions
 
