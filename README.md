@@ -87,7 +87,7 @@ Measured in profile mode on an iPhone XS Max (2018), iOS 18.7.9.
 
 **Palette**
 - Green is for actions and success, everything else stays neutral. It is Wiremit's colour, but the logo's bright green was too light behind white text (about 2.7:1), so I went darker to 5.4:1.
-- I calculated the contrast for each text and background pair. The lowest in light is about 4.8, and in dark about 5.4. AA needs 4.5.
+- Calculated the contrast for each text and background pair. The lowest in light is about 4.8, and in dark about 5.4. AA needs 4.5.
 
 ![Light and dark palette with contrast](docs/palette.png)
 
@@ -120,3 +120,8 @@ Measured in profile mode on an iPhone XS Max (2018), iOS 18.7.9.
 - **Test on Android.** I would do this first. The fingerprint and app switcher setup is in the code, but I have not run it. I would go through both flows on an emulator and a real phone, and check permissions, the back button and large text.
 - **Remember wallet and identity status after a restart.** They are only kept in memory for now. I would save them the same way as the theme, but only finished results, so a flow someone left halfway starts again. In a real app the server and the wallet would have the final say.
 - **Card limits.** The button only shows a "coming soon" message for now. I would add daily and monthly limits, and ask for Face ID before raising one but not before lowering it. The server would have to enforce them.
+
+## More about this project
+
+- [Decisions log](DECISIONS.md)
+- [How I used AI](AI_USAGE.md)
