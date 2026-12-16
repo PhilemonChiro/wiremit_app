@@ -21,8 +21,6 @@ flutter test
 cd packages/wm_ui && flutter test
 ```
 
-Tested on: [iPhone model, iOS version]. [Simulator, if you used one]. I have not tested on Android.
-
 ## Try the different paths
 
 The debug switches only show in debug builds.
@@ -85,22 +83,26 @@ Measured in profile mode on an iPhone XS Max (2018), iOS 18.7.9.
 **Trust**
 - The app says why it needs the camera, and that photos are encrypted, before asking.
 - If the dashboard can't load, the first thing it says is "Your money is safe".
-- Wallet guidelines: [the Apple and Google pages you followed]. I used the official artwork and wording.
+- Wallet guidelines: Apple's "Add to Apple Wallet guidelines" and Google's "Google Wallet brand guidelines". I used the official artwork and wording.
 
 **Palette**
-- Green is for actions and success, everything else stays neutral. [Why you chose green.]
+- Green is for actions and success, everything else stays neutral. It is Wiremit's colour, but the logo's bright green was too light behind white text (about 2.7:1), so I went darker to 5.4:1.
 - I calculated the contrast for each text and background pair. The lowest in light is about 4.8, and in dark about 5.4. AA needs 4.5.
 
+![Light and dark palette with contrast](docs/palette.png)
+
 **Apps I look up to**
-- [App 1: one specific thing it does well]
-- [App 2: one specific thing it does well]
+- **Pinterest:** each picture's space is filled with a colour before it loads, so the page doesn't jump around. My skeletons do the same job, they hold the space until the data is ready.
+- **X:** when new posts come in, it shows a small button instead of moving what you are reading. I like that it doesn't take over the screen. My failed refresh works the same way, a small message and the old balance stays.
+- **Spotify:** the small player stays at the bottom while you move around, so you never lose your place. It feels friendly because the music never stops for the app.
 
 **One thing I changed from the wireframes**
-- [What you changed, and why]
+- The balance card. Plain grey looked disabled and plain green looked flat, so I added fine lines like the ones on a banknote.
 
 **Form against function**
 - A failed refresh shows a small message and keeps the old balance. A full error page is clearer, but it would worry people.
-- [One more of your own]
+- The lines on the balance card fade out behind the text. They look better across the whole card, but the balance has to be easy to read.
+
 
 ## Testing
 
