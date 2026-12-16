@@ -102,6 +102,10 @@ Measured in profile mode on an iPhone XS Max (2018), iOS 18.7.9.
 - A failed refresh shows a small message and keeps the old balance. A full error page is clearer, but it would worry people.
 - [One more of your own]
 
+## Testing
+
+- Tested on: iPhone XS Max, iOS 18.7.9, and the iPhone simulator. I have not tested on Android.
+
 ## Assumptions
 
 - A new code does not reset the three attempts.
@@ -110,7 +114,6 @@ Measured in profile mode on an iPhone XS Max (2018), iOS 18.7.9.
 
 ## Not finished, and what I would do next
 
-- An in-app light/dark override that is remembered. It follows the system setting for now.
-- A golden test in light and dark.
-- Remember wallet and identity status after a restart.
-- Test on Android.
+- **Test on Android.** I would do this first. The fingerprint and app switcher setup is in the code, but I have not run it. I would go through both flows on an emulator and a real phone, and check permissions, the back button and large text.
+- **Remember wallet and identity status after a restart.** They are only kept in memory for now. I would save them the same way as the theme, but only finished results, so a flow someone left halfway starts again. In a real app the server and the wallet would have the final say.
+- **Card limits.** The button only shows a "coming soon" message for now. I would add daily and monthly limits, and ask for Face ID before raising one but not before lowering it. The server would have to enforce them.
