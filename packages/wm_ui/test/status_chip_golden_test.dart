@@ -4,7 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wm_ui/wm_ui.dart';
 
-/// Allows 1% of pixels to differ, because Mac and Linux (CI) can draw curved edges slightly differently.
+/// Allows 3% of pixels to differ: Linux (CI) draws these chips 2.64%
+/// differently from a Mac. Changing any chip's background is over 3.7%.
 class _TolerantComparator extends LocalFileComparator {
   _TolerantComparator(super.testFile);
 
@@ -14,7 +15,7 @@ class _TolerantComparator extends LocalFileComparator {
       imageBytes,
       await getGoldenBytes(golden),
     );
-    if (result.passed || result.diffPercent <= 0.01) return true;
+  if (result.passed || result.diffPercent <= 0.03) return true;
     throw FlutterError(await generateFailureOutput(result, golden, basedir));
   }
 }
