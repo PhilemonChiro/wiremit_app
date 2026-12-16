@@ -87,7 +87,7 @@ extension type DashboardDto(Map<String, dynamic> json) {
             a['amountMinor'],
             a['currency'],
             ActivityStatus.values.byName(a['status']),
-            DateTime.parse(a['createdAt']),
+            DateTime.parse(a['createdAt']).toLocal(),
           ),
       ],
     );
