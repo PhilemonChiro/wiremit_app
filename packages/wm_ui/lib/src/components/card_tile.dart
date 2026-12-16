@@ -21,6 +21,8 @@ class CardTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.wmColors;
+    // With large text, the status goes below the name instead of beside it.
+    final largeText = MediaQuery.textScalerOf(context).scale(1) > 1.3;
     return WmPressable(
       onTap: onTap,
       builder: (_) => Container(
@@ -41,8 +43,6 @@ class CardTile extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
                     style: WmTypography.body.copyWith(
                       color: colors.textPrimary,
                       fontWeight: FontWeight.w500,
@@ -50,17 +50,16 @@ class CardTile extends StatelessWidget {
                   ),
                   Text(
                     subTitle,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
                     style: WmTypography.caption.copyWith(
                       color: colors.textSecondary,
                       fontFeatures: const [FontFeature.tabularFigures()],
                     ),
                   ),
+                  if (largeText) ?trailing,
                 ],
               ),
             ),
-            ?trailing,
+            if (!largeText) ?trailing,
           ],
         ),
       ),

@@ -77,7 +77,7 @@ class PaymentCard extends StatelessWidget {
                         duration: duration,
                         curve: WmMotion.curve,
                         child: Padding(
-                          padding: const EdgeInsets.all(WmSpacing.xl),
+                          padding: const EdgeInsets.all(WmSpacing.lg),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [

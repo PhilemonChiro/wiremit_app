@@ -30,3 +30,4 @@ I logged the first two on 12 Dec, then fell behind. I filled in the rest on 16 D
 - The theme follows the phone until the customer picks light or dark, then it remembers.
 - The golden test covers the status chip, because it uses every status colour in both themes.
 - The golden test failed on CI but passed on my Mac. Linux draws the chips 2.64% differently, so I raised the limit from 1% to 3%. A changed chip background is still caught.
+- Tested at 200% text on a 360 wide screen and several rows ran off the edge. They now wrap or scroll. The card face stops at 130% so it keeps the shape of a real card.

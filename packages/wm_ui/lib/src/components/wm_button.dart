@@ -158,7 +158,11 @@ class WmRoundedButton extends StatelessWidget {
               padding: EdgeInsets.all(15),
               child: Icon(icon, size: 32),
             ),
-            Text(label, style: WmTypography.caption),
+            Text(
+              label,
+              style: WmTypography.caption,
+              textAlign: TextAlign.center,
+            ),
           ],
         );
       },

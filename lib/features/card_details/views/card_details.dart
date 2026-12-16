@@ -52,19 +52,18 @@ class _CardDetailsState extends ConsumerState<CardDetails> {
                   frozen: appprovider.cardFrozen,
                 ),
                 Row(
-                  mainAxisAlignment: .spaceAround,
+                  crossAxisAlignment: .start,
                   children: [
-                    WmRoundedButton(
-                      'Freeze',
-                      icon: CupertinoIcons.slash_circle,
-                      onPressed: () {
-                        ref
+                    Expanded(
+                      child: WmRoundedButton(
+                        'Freeze',
+                        icon: CupertinoIcons.slash_circle,
+                        onPressed: () => ref
                             .read(appProvider.notifier)
-                            .setState(cardFrozen: !appprovider.cardFrozen);
-                      },
+                            .setState(cardFrozen: !appprovider.cardFrozen),
+                      ),
                     ),
-                    SizedBox(
-                      width: 100,
+                    Expanded(
                       child: WmRoundedButton(
                         revealed ? 'Hide in ${secondsLeft}s' : 'Show details',
                         icon: revealed
@@ -73,9 +72,11 @@ class _CardDetailsState extends ConsumerState<CardDetails> {
                         onPressed: () => toggleDetails(ref, context),
                       ),
                     ),
-                    WmRoundedButton(
-                      'Limits',
-                      icon: CupertinoIcons.arrow_up_arrow_down_square,
+                    const Expanded(
+                      child: WmRoundedButton(
+                        'Limits',
+                        icon: CupertinoIcons.arrow_up_arrow_down_square,
+                      ),
                     ),
                   ],
                 ),
@@ -108,7 +109,7 @@ class _CardDetailsState extends ConsumerState<CardDetails> {
                       ),
                     ),
                     ListRow(
-                      leading: Text('Status'),
+                      title: 'Status',
                       trailing: StatusChip(
                         appprovider.cardFrozen ? 'Inactive' : 'Active',
                         status: .neutral,
@@ -116,7 +117,7 @@ class _CardDetailsState extends ConsumerState<CardDetails> {
                       ),
                     ),
                     ListRow(
-                      leading: Text('Contactless payments'),
+                      title: 'Contactless payments',
                       trailing: Switch(
                         value: appprovider.contactlessPayments,
                         onChanged: (state) => ref
@@ -125,7 +126,7 @@ class _CardDetailsState extends ConsumerState<CardDetails> {
                       ),
                     ),
                     ListRow(
-                      leading: Text('Online payments'),
+                      title: 'Online payments',
                       trailing: Switch(
                         value: appprovider.onlinePayments,
                         onChanged: (state) => ref

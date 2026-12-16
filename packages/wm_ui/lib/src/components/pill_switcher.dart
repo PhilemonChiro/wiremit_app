@@ -111,7 +111,8 @@ class _Segment extends StatelessWidget {
                   color: selected ? colors.surface : colors.textSecondary,
                   fontWeight: FontWeight.w500,
                 ),
-                child: Text(label),
+                // Shrinks to fit, so large text never splits a word.
+                child: FittedBox(fit: BoxFit.scaleDown, child: Text(label)),
               ),
             ),
           ),

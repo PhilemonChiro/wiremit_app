@@ -51,52 +51,61 @@ class _VerifyStepState extends ConsumerState<VerificationStep> {
     return Column(
       children: [
         Expanded(
-          child: Column(
-            spacing: WmSpacing.md,
-            children: [
-              PillSwitcher<DocumentType>(
-                segments: {
-                  for (final type in DocumentType.values) type: type.label,
-                },
-                selected: ref.watch(identityProvider).documentType,
-                onChanged: notifier.selectDocument,
-              ),
-              CameraGate(
-                lens: lens,
-                builder: (preview) => CameraFrame.document(preview: preview),
-              ),
-              Text(
-                'Fit the photo page inside the frame',
-                style: WmTypography.caption,
-              ),
-              Row(
-                mainAxisAlignment: .spaceEvenly,
-                children: [
-                  StatusChip('No glare', withBorder: true, withIcon: false),
-                  StatusChip(
-                    'All corners visible',
-                    withBorder: true,
-                    withIcon: false,
-                  ),
-                  StatusChip('In focus', withBorder: true, withIcon: false),
-                ],
-              ),
-            ],
+          child: SingleChildScrollView(
+            child: Column(
+              spacing: WmSpacing.md,
+              children: [
+                PillSwitcher<DocumentType>(
+                  segments: {
+                    for (final type in DocumentType.values) type: type.label,
+                  },
+                  selected: ref.watch(identityProvider).documentType,
+                  onChanged: notifier.selectDocument,
+                ),
+                CameraGate(
+                  lens: lens,
+                  builder: (preview) => CameraFrame.document(preview: preview),
+                ),
+                const Text(
+                  'Fit the photo page inside the frame',
+                  style: WmTypography.caption,
+                  textAlign: TextAlign.center,
+                ),
+                const Wrap(
+                  alignment: WrapAlignment.center,
+                  spacing: WmSpacing.sm,
+                  runSpacing: WmSpacing.sm,
+                  children: [
+                    StatusChip('No glare', withBorder: true, withIcon: false),
+                    StatusChip(
+                      'All corners visible',
+                      withBorder: true,
+                      withIcon: false,
+                    ),
+                    StatusChip('In focus', withBorder: true, withIcon: false),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
-
+        const SizedBox(height: WmSpacing.md),
         Row(
           mainAxisAlignment: .spaceEvenly,
+          spacing: WmSpacing.md,
           children: [
-            WmPressable(
-              onTap: busy ? null : () => run(notifier.uploadDocument),
-              builder: (_) => Text(
-                'Upload a file',
-                style: WmTypography.button.copyWith(
-                  color: colors.textPrimary,
-                  fontWeight: FontWeight.w700,
-                  decoration: TextDecoration.underline,
-                  decorationColor: colors.textPrimary,
+            Flexible(
+              child: WmPressable(
+                onTap: busy ? null : () => run(notifier.uploadDocument),
+                builder: (_) => Text(
+                  'Upload a file',
+                  textAlign: TextAlign.center,
+                  style: WmTypography.button.copyWith(
+                    color: colors.textPrimary,
+                    fontWeight: FontWeight.w700,
+                    decoration: TextDecoration.underline,
+                    decorationColor: colors.textPrimary,
+                  ),
                 ),
               ),
             ),

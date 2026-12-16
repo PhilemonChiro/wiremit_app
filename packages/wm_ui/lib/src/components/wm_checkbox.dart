@@ -88,29 +88,35 @@ class WmCheckbox extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: WmSpacing.md),
-                  Flexible(
-                    child: Text(
-                      label,
-                      style: WmTypography.body.copyWith(
-                        color: enabled
-                            ? colors.textPrimary
-                            : colors.textSecondary,
-                      ),
+                  Expanded(
+                    child: Wrap(
+                      spacing: WmSpacing.xs,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Text(
+                          label,
+                          style: WmTypography.body.copyWith(
+                            color: enabled
+                                ? colors.textPrimary
+                                : colors.textSecondary,
+                          ),
+                        ),
+                        if (linkLabel != null)
+                          WmPressable(
+                            onTap: onLinkTap,
+                            builder: (_) => Text(
+                              linkLabel!,
+                              style: WmTypography.caption.copyWith(
+                                color: colors.textPrimary,
+                                fontWeight: FontWeight.w700,
+                                decoration: TextDecoration.underline,
+                                decorationColor: colors.textPrimary,
+                              ),
+                            ),
+                          ),
+                      ],
                     ),
                   ),
-                  if (linkLabel != null)
-                    WmPressable(
-                      onTap: onLinkTap,
-                      builder: (_) => Text(
-                        linkLabel!,
-                        style: WmTypography.caption.copyWith(
-                          color: colors.textPrimary,
-                          fontWeight: FontWeight.w700,
-                          decoration: TextDecoration.underline,
-                          decorationColor: colors.textPrimary,
-                        ),
-                      ),
-                    ),
                 ],
               ),
             ),
