@@ -36,7 +36,10 @@ class Identity extends ConsumerWidget {
             _ => null,
           },
           actions: [
-            if (step == .liveness) ...[if (kDebugMode) const _DebugMenu()],
+            if (step == .liveness) ...[
+              if (kDebugMode) const _DebugMenu(),
+              CloseButton(onPressed: close),
+            ],
             SizedBox(width: WmSpacing.xs),
           ],
         ),

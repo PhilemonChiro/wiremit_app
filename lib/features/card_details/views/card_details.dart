@@ -72,10 +72,16 @@ class _CardDetailsState extends ConsumerState<CardDetails> {
                         onPressed: () => toggleDetails(ref, context),
                       ),
                     ),
-                    const Expanded(
+                    Expanded(
                       child: WmRoundedButton(
                         'Limits',
                         icon: CupertinoIcons.arrow_up_arrow_down_square,
+                        onPressed: () => ScaffoldMessenger.of(context)
+                            .showSnackBar(
+                              const SnackBar(
+                                content: Text('Card limits are coming soon'),
+                              ),
+                            ),
                       ),
                     ),
                   ],
